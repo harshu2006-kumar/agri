@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About FarmerConnect</title>
+<style>
+* { box-sizing: border-box; margin:0; padding:0; font-family: Arial, sans-serif; }
+body { background: #f4f4f4; color: #333; line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
+
+/* Header */
+.header {
+    background: linear-gradient(135deg,#4CAF50,#81C784);
+    color: #fff;
+    padding: 50px 20px;
+    text-align: center;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+.header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+.header p { font-size: 1.2rem; }
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Section Title */
+.section-title {
+    margin-top: 30px;
+}
+.section-title h2 {
+    color: #1a73e8;
+    font-size: 1.9rem;
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+.section-title p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+}
+
+/* About content */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.about-content img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    margin: 0 auto 15px auto;
+    display: block;
+}
+.about-content p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    text-align: justify;
+    padding: 5px 0;
+}
+.highlight {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* Team Section */
+.team-section {
+    margin-top: 50px;
+}
+.team-section h3 {
+    text-align: center;
+    font-size: 1.6rem;
+    color: #1a73e8;
+    margin-bottom: 25px;
+}
+.team-members {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+.team-member {
+    background: #f0f0f0;
+    padding: 25px 15px;
+    border-radius: 12px;
+    text-align: center;
+    flex: 0 1 220px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+.team-member:hover {
+    transform: translateY(-5px);
+}
+.team-member img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+.team-member h4 {
+    font-size: 1.15rem;
+    color: #333;
+    margin-bottom: 8px;
+}
+.team-member p {
+    font-size: 0.97rem;
+    color: #555;
+}
+
+/* Responsive Adjustments */
+
+/* Laptops & smaller desktops */
+@media(max-width:992px){
+    .container { margin: 30px 20px; padding: 35px 25px; }
+    .section-title h2 { font-size: 1.75rem; }
+    .section-title p { font-size: 1rem; }
+    .about-content p { font-size: 1rem; }
+}
+
+/* Tablets */
+@media(max-width:768px){
+    .header { padding: 40px 15px; }
+    .header h1 { font-size: 2rem; }
+    .header p { font-size: 1rem; }
+    .container { margin: 25px 15px; padding: 30px 20px; }
+    .section-title h2 { font-size: 1.6rem; }
+    .section-title p { font-size: 0.98rem; }
+    .about-content p { font-size: 1rem; }
+    .team-members { flex-direction: column; align-items: center; }
+    .team-member { width: 90%; }
+}
+
+/* Mobile */
+@media(max-width:480px){
+    .header h1 { font-size: 1.8rem; }
+    .header p { font-size: 0.95rem; }
+    .container { padding: 25px 15px; }
+    .section-title h2 { font-size: 1.4rem; }
+    .section-title p { font-size: 0.95rem; }
+    .about-content p { font-size: 0.95rem; }
+    .team-member { width: 100%; padding: 20px 10px; }
+}
+
+/* Extra small mobiles */
+@media(max-width:360px){
+    .header h1 { font-size: 1.6rem; }
+    .header p { font-size: 0.9rem; }
+    .section-title h2 { font-size: 1.3rem; }
+    .about-content p { font-size: 0.9rem; }
+    .team-member h4 { font-size: 1rem; }
+    .team-member p { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>About FarmerConnect</h1>
+    <p>Connecting Farmers and Customers Seamlessly</p>
+</div>
+
+<div class="container">
+    <!-- ENGLISH CONTENT -->
+    <div class="section-title">
+        <h2>Our Mission</h2>
+        <p>Empowering farmers and simplifying produce orders</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            <span class="highlight">FarmerConnect</span> is an online platform designed to help farmers sell their agricultural products directly to customers.  
+            Our goal is to provide a simple, transparent, and secure way for farmers to reach buyers while ensuring fresh produce reaches the customers efficiently.
+        </p>
+        <p>
+            Customers can easily browse available products, place orders, and choose convenient delivery slots.  
+            Farmers can manage their listings, update product details, and track orders seamlessly.
+        </p>
+        <p>
+            With <span class="highlight">FarmerConnect</span>, everyone benefits — farmers earn fairly and customers get fresh, quality produce at their doorstep.
+        </p>
+    </div>
+
+    <div class="section-title">
+        <h2>About Chatbot</h2>
+    </div>
+
+    <div class="about-content">
+        <p>
+            <strong>How the Chatbot works:</strong><br>
+            1. Open chatbot to see a welcome message from FarmerBot.<br>
+            2. Type your questions or speak using the microphone button.<br>
+            3. Switch language between Tamil and English using the toggle.<br>
+            4. FarmerBot can help with weather, crops, and marketplace info.<br>
+            5. Each response will appear in the chat window with speech synthesis.
+        </p>
+    </div>
+
+    <!-- TAMIL CONTENT -->
+    <div class="section-title">
+        <h2>எங்கள் நோக்கம்</h2>
+        <p>விவசாயிகளை ஊக்குவித்து, விற்பனை முறையை எளிதாக்குதல்</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            <span class="highlight">FarmerConnect</span> என்பது விவசாயிகள் தங்கள் விவசாயப் பொருட்களை நேரடியாக வாடிக்கையாளர்களுக்கு விற்க உதவும் ஆன்லைன் தளம்.  
+            எங்கள் நோக்கம் விவசாயிகள் நேரடியாக வாடிக்கையாளர்களை சந்திக்க எளிய, பாதுகாப்பான மற்றும் தெளிவான வழியை வழங்குவதாகும், மேலும் புதிய பொருட்கள் வாடிக்கையாளர்களுக்கு நேரடியாகச் செல்லும்.
+        </p>
+        <p>
+            வாடிக்கையாளர்கள் கிடைக்கும் பொருட்களை எளிதாக பார்வையிட்டு, ஆர்டர்கள் செய்யலாம் மற்றும் தங்கள் வசதிக்கு ஏற்ப டெலிவரி நேரம் தேர்வு செய்யலாம்.  
+            விவசாயிகள் தங்களது தயாரிப்புகளை மேலாண்மை செய்யலாம், தகவல்களை புதுப்பிக்கலாம் மற்றும் ஆர்டர்களை கண்காணிக்கலாம்.
+        </p>
+        <p>
+            <span class="highlight">FarmerConnect</span> மூலம், அனைவரும் நன்மை பெறுகின்றனர் — விவசாயிகள் நியாயமான வருமானம் பெறுவர், வாடிக்கையாளர்கள் புதிய மற்றும் தரமான பொருட்களை பெறுவர்.
+        </p>
+        <p>
+            <strong>Chatbot எப்படி வேலை செய்கிறது:</strong><br>
+            1. Chatbot ஐ திறந்து FarmerBot வரவேற்கும் செய்தியைக் காணலாம்.<br>
+            2. நீங்கள் உங்கள் கேள்விகளை டைப் செய்யலாம் அல்லது மைக்ரோஃபோன் மூலம் பேசலாம்.<br>
+            3. Tamil/English toggle மூலம் மொழியை மாற்றலாம்.<br>
+            4. FarmerBot நேரடி காலநிலை, பயிர்கள், சந்தை பற்றிய உதவி வழங்கும்.<br>
+            5. ஒவ்வொரு பதிலும் வார்த்தைச் சொற்களாக உரையாடல் பெட்டியில் காட்டப்படும்.
+        </p>
+    </div>
+
+    <!-- TEAM MEMBERS -->
+    <div class="team-section">
+        <h3>Meet Our Team / எங்கள் குழுவை அறிக</h3>
+        <div class="team-members">
+            <div class="team-member">
+                <img src="https://cdn-icons-png.flaticon.com/512/194/194938.png" alt="Harshini Kumar">
+                <h4>Harshini</h4>
+                <p>Founder & Developer / நிறுவனர் மற்றும் டெவலப்பர்</p>
+            </div>
+            <div class="team-member">
+                <img src="https://cdn-icons-png.flaticon.com/512/194/194938.png" alt="Ayisha Beevi">
+                <h4>Ayisha Beevi</h4>
+                <p>Operations Manager / இயக்க மேலாளர்</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

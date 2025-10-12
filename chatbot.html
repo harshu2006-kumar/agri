@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmerConnect Chatbot</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #4CAF50;
+    --primary-dark: #388E3C;
+    --secondary: #284B28;
+    --light: #F5F5F5;
+    --white: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light);
+}
+
+header {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.chat-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #f0f0f0;
+}
+
+.message {
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background-color: var(--primary);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+}
+
+.bot-message {
+    background-color: var(--secondary);
+    color: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+}
+
+.chat-input {
+    display: flex;
+    border-top: 1px solid #ccc;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    flex-wrap: nowrap;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    min-width: 150px;
+}
+
+.chat-input button {
+    padding: 15px 15px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin-left: 5px;
+}
+
+.chat-input button:hover {
+    background-color: var(--primary-dark);
+}
+
+/* ---------- Toggle Button Style ---------- */
+#langToggle {
+    background-color: #607D8B;
+    color: #fff;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+}
+#langToggle:hover {
+    background-color: #455A64;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Responsive Styles ---------- */
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+    header {
+        font-size: 1.3rem;
+        padding: 12px;
+    }
+
+    .chat-container {
+        width: 90%;
+        margin: 20px auto;
+    }
+
+    .chat-messages {
+        height: 320px;
+        padding: 15px;
+    }
+
+    .chat-input {
+        padding: 6px;
+        flex-wrap: nowrap; /* keep buttons in one line */
+    }
+
+    .chat-input input {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    .chat-input button,
+    #langToggle {
+        padding: 12px 14px;
+        font-size: 0.9rem;
+        margin-left: 4px;
+    }
+}
+
+/* Mobile Devices (max-width: 480px) */
+@media (max-width: 480px) {
+    header {
+        font-size: 1.1rem;
+        padding: 10px;
+    }
+
+    .chat-container {
+        width: 95%;
+        margin: 10px auto;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .chat-messages {
+        height: 280px;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .message {
+        max-width: 90%;
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+
+    .chat-input {
+        flex-direction: row; /* stays same as laptop */
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+    }
+
+    .chat-input input {
+        flex: 1;
+        padding: 10px;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    .chat-input button,
+    #langToggle {
+        padding: 10px;
+        font-size: 0.85rem;
+        margin-left: 4px;
+        width: auto;
+    }
+}
+
+/* Larger Screens (above 1024px) */
+@media (min-width: 1024px) {
+    .chat-container {
+        max-width: 700px;
+        margin-top: 60px;
+    }
+
+    .chat-messages {
+        height: 450px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>FarmerConnect Chatbot</header>
+
+<div class="chat-container">
+    <div class="chat-header">How can I help you today?</div>
+    <div class="chat-messages" id="chatMessages">
+<div class="bot-message">
+    Hello! I'm FarmerBot 🤖. I can help with weather updates, crop suggestions, and marketplace info. Try asking me something!
+</div>
+
+<div class="bot-message">
+    வணக்கம்! நான் FarmerBot 🤖. நான் காலநிலை தகவல்கள், பயிர் பரிந்துரைகள், மற்றும் சந்தை விவரங்களில் உதவ முடியும். ஏதேனும் கேட்க முயற்சிக்கவும்!
+</div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+        <button id="voiceBtn"><i class="fas fa-microphone"></i></button>
+        <button id="langToggle">Tamil</button>
+    </div>
+</div>
+
+<script>
+const chatMessages = document.getElementById('chatMessages');
+const userInput = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+const voiceBtn = document.getElementById('voiceBtn');
+const langToggle = document.getElementById('langToggle');
+
+let currentLang = 'en'; // default English
+
+langToggle.addEventListener('click', ()=>{
+    currentLang = currentLang==='en'?'ta':'en';
+    langToggle.textContent = currentLang==='en'?'Tamil':'English';
+});
+
+// Voice recognition
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+if(SpeechRecognition){
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    voiceBtn.addEventListener('click', () => {
+        recognition.lang = currentLang==='en'?'en-US':'ta-IN';
+        recognition.start();
+    });
+
+    recognition.onresult = (event) => {
+        const voiceText = event.results[0][0].transcript;
+        sendMessage(voiceText);
+    };
+
+    recognition.onerror = (event) => { alert("Voice recognition error: " + event.error); };
+}else{
+    voiceBtn.disabled = true;
+    voiceBtn.title = "Voice recognition works only in Chrome/Edge/Opera";
+}
+
+// Bot responses
+function getBotResponse(message, lang){
+    message = message.toLowerCase();
+
+    if(lang === 'en'){
+        if(message.includes('hello') || message.includes('hi')) 
+            return "Hello! I'm FarmerBot 🤖. I can help with weather, crops, and Marketplace info. Ask me anything!";
+        if(message.includes('weather')) 
+            return "You can check real-time weather on our main page. Enter your city to see temperature, wind, and rainfall updates.";
+        if(message.includes('crop')) 
+            return "Based on the current weather, you can consider growing crops like Rice, Tomato, Maize, and Millets.";
+        if(message.includes('market') || message.includes('buy')) 
+            return "To buy fresh produce, go to the Marketplace page and select the products you want to purchase.";
+        if(message.includes('sell')) 
+            return "To sell your crops, follow these steps:\n1. Log in to your account\n2. Click 'Sell Product'\n3. Enter product details\n4. Submit to list your crops on the Marketplace.";
+        if(message.includes('help')) 
+            return "I'm here to help with weather updates, crop guidance, and Marketplace info. Ask me anything!";
+        return "Sorry, I didn't understand. You can ask about weather, crops, or the Marketplace.";
+    } else {
+        if(message.includes('வணக்கம்')) 
+            return "வணக்கம்! நான் FarmerBot 🤖. நீங்கள் காலநிலை, பயிர்கள் மற்றும் சந்தை பற்றி கேட்கலாம்.";
+        if(message.includes('காலநிலை')) 
+            return "நேரடி காலநிலை பார்க்க எங்கள் முகப்புப் பக்கத்தைப் பயன்படுத்தவும். உங்கள் நகரத்தை உள்ளிடவும்.";
+        if(message.includes('பயிர்')) 
+            return "காலநிலை அடிப்படையில், நீங்கள் அரிசி, தக்காளி, மக்காச்சோளம் மற்றும் சிற்றரிசி பயிரிடலாம்.";
+        if(message.includes('சந்தை') || message.includes('வாங்க')) 
+            return "நீங்கள் எங்கள் சந்தை பக்கத்திற்கு சென்று உங்கள் தேவையான பொருட்களை தேர்வு செய்து வாங்கலாம்.";
+        if(message.includes('விற்க')) 
+            return "உங்கள் பயிர்களை விற்க, இதை பின்பற்றவும்:\n1. உங்கள் கணக்கில் லாகின் செய்யவும்\n2. 'பொருள் விற்பனை' கிளிக் செய்யவும்\n3. தயாரிப்பு விவரங்களை உள்ளிடவும்\n4. உங்கள் பயிர்களை சந்தையில் பட்டியலில் சேர்க்கவும்.";
+        if(message.includes('உதவி')) 
+            return "நான் காலநிலை, பயிர்கள் மற்றும் சந்தை குறித்த உதவிக்கு தயாராக இருக்கிறேன். ஏதேனும் கேளுங்கள்!";
+        return "மன்னிக்கவும், நான் புரிந்துகொள்ளவில்லை. நீங்கள் காலநிலை, பயிர்கள் அல்லது சந்தை பற்றி கேளுங்கள்.";
+    }
+}
+
+// --------- SPEECH SYNTHESIS (Offline Friendly) ---------
+let voices = [];
+
+function loadVoices() {
+    voices = speechSynthesis.getVoices();
+    console.log("Available voices:", voices.map(v => v.name + " (" + v.lang + ")"));
+}
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function speak(text, lang){
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    if(lang==='ta'){
+        const tamilVoice = voices.find(v =>
+            v.lang.toLowerCase().startsWith("ta") ||
+            v.name.toLowerCase().includes("tamil")
+        );
+        if(tamilVoice){
+            utterance.voice = tamilVoice;
+        } else {
+            alert("⚠️ Tamil voice not found. Please install Tamil voice in Windows Settings → Time & Language → Speech → Add voices.");
+            utterance.lang = "ta-IN"; // fallback
+        }
+    } else {
+        const engVoice = voices.find(v => v.lang.startsWith("en"));
+        if(engVoice){
+            utterance.voice = engVoice;
+        } else {
+            utterance.lang = "en-US";
+        }
+    }
+    speechSynthesis.speak(utterance);
+}
+
+// Send message
+function sendMessage(message){
+    if(!message) return;
+
+    const lang = currentLang; // respond in selected language
+
+    const userDiv = document.createElement('div');
+    userDiv.classList.add('message','user-message');
+    userDiv.textContent = message;
+    chatMessages.appendChild(userDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    const botDiv = document.createElement('div');
+    botDiv.classList.add('message','bot-message');
+    const botResponse = getBotResponse(message, lang);
+    botDiv.textContent = botResponse;
+
+    setTimeout(()=>{
+        chatMessages.appendChild(botDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        speak(botResponse, lang);
+    }, 500);
+}
+
+// Event listeners
+sendBtn.addEventListener('click', ()=>{
+    sendMessage(userInput.value.trim());
+    userInput.value = '';
+});
+
+userInput.addEventListener('keypress',(e)=>{
+    if(e.key==='Enter'){
+        sendMessage(userInput.value.trim());
+        userInput.value = '';
+    }
+});
+</script>
+
+</body>
+</html>

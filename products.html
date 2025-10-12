@@ -1,0 +1,772 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmerConnect - All Products</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+    --primary: #4CAF50;
+    --primary-dark: #388E3C;
+    --secondary: #FF9800;
+    --light: #F5F5F5;
+    --dark: #333;
+    --gray: #757575;
+    --white: #FFFFFF;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body {background-color: var(--light); color: var(--dark); line-height:1.6;}
+.container {width:90%; max-width:1200px; margin:0 auto; padding:0 15px;}
+header {background-color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position:fixed; width:100%; top:0; z-index:1000;}
+nav {display:flex; justify-content:space-between; align-items:center; padding:20px 0;}
+.logo {display:flex; align-items:center;}
+.logo img {height:40px; margin-right:10px;}
+.logo h1 {font-size:1.8rem; color: var(--primary);}
+.nav-links {display:flex; list-style:none;}
+.nav-links li {margin-left:30px;}
+.nav-links a {text-decoration:none; color: var(--dark); font-weight:500; transition:color 0.3s ease;}
+.nav-links a:hover {color:var(--primary);}
+.mobile-menu {display:none; font-size:1.5rem; cursor:pointer;}
+.section-title {text-align:center; margin-bottom:40px; color:var(--primary-dark);}
+.section-title h2 {font-size:2.5rem; margin-bottom:15px;}
+.section-title p {font-size:1.1rem;color:var(--gray);max-width:700px;margin:0 auto;}
+.products-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;}
+.product-card {
+    display: flex;
+    flex-direction: column;         
+    justify-content: space-between; 
+    background-color: var(--white);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:transform 0.3s ease;
+}
+.product-card:hover {transform:translateY(-5px);}
+.product-img {
+    height: 300px;                  
+    width: 100%;                     
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #E8F5E9;
+    overflow: hidden;
+}
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;               
+}
+.product-content {
+    padding:20px;
+    flex-grow: 1;                   
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;   
+}
+.product-content h3 {color:var(--primary-dark); margin-bottom:10px;}
+.product-price {font-weight:bold; color:var(--primary); font-size:1.2rem; margin:10px 0;}
+.btn {
+    display:inline-block;
+    padding:12px 24px;
+    background-color:var(--primary);
+    color:var(--white);
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:600;
+    transition:all 0.3s ease;
+    text-decoration:none;
+    text-align: center;
+    width: 100%;
+    margin-top: 15px;
+}
+.btn:hover {background-color:var(--primary-dark);transform:translateY(-2px);}
+.btn-secondary {background-color: var(--secondary);}
+.btn-secondary:hover {background-color:#F57C00;}
+
+/* Footer */
+footer {
+    background: linear-gradient(rgba(0,128,0,0.6), rgba(0,128,0,0.6)), #333; /* green overlay like hero */
+    color: var(--white);
+    padding: 60px 0 30px;
+}
+.footer-container {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px;}
+.footer-col h3 {font-size:1.5rem; margin-bottom:20px; color:var(--secondary);}
+.footer-col p, .footer-col li {margin-bottom:10px;}
+.footer-col ul {list-style:none;}
+.footer-col a {color:var(--light); text-decoration:none; transition:color 0.3s ease;}
+.footer-col a:hover {color:var(--secondary);}
+.social-icons {display:flex; gap:15px; margin-top:20px;}
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255,255,255,0.1); /* default light background */
+    border-radius: 50%;
+    color: var(--white); /* icon color */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: var(--secondary); /* highlight color */
+    transform: translateY(-3px) scale(1.1); /* slight lift on hover */
+    color: var(--white); /* keep icon visible */
+}
+
+/* Disable hover transform on touch devices */
+@media (hover: none) and (pointer: coarse) {
+    .social-icons a:hover {
+        transform: none;
+    }
+}
+.copyright {text-align:center; margin-top:40px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1);}
+
+/* Responsive */
+@media(max-width:768px){
+    .nav-links{display:none; flex-direction:column; position:absolute; top:80px; left:0; width:100%; background-color:var(--white); box-shadow:0 5px 10px rgba(0,0,0,0.1); padding:20px;}
+    .nav-links.active{display:flex;}
+    .nav-links li{margin:10px 0;}
+    .mobile-menu{display:block;}
+}
+/* Responsive Search */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* allows stacking on small screens */
+    gap: 10px;       /* space between input and button */
+    margin-bottom: 40px;
+}
+
+#searchInput {
+    flex: 1 1 300px; /* grow and shrink, minimum width 300px */
+    padding: 12px;
+    border: 2px solid #4CAF50;
+    border-radius: 25px;
+    outline: none;
+    font-size: 1rem;
+}
+
+#searchBtn {
+    padding: 12px 20px;
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    flex: 0 0 auto; /* button size stays as is */
+}
+
+#searchBtn:hover {
+    background-color: #388E3C;
+    transform: translateY(-2px);
+}
+
+/* Extra mobile tweak */
+@media(max-width:480px){
+    #searchInput {
+        flex: 1 1 100%; /* input takes full width */
+    }
+    #searchBtn {
+        flex: 1 1 100%; /* button takes full width */
+    }
+}
+
+
+html {scroll-behavior: smooth;}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+    <nav>
+        <div class="logo">
+            <i class="fas fa-leaf" style="font-size:2rem;color:#4CAF50;"></i>
+            <h1>FarmerConnect</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#marketplace">Marketplace</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+    </nav>
+</div>
+</header>
+
+<!-- Marketplace Section -->
+<section class="marketplace" id="marketplace" style="padding-top:120px;">
+<div class="container">
+    <div class="section-title">
+        <h2>Direct Marketplace</h2>
+        <p>Currently, only the products available on this page can be purchased</p>
+    </div>
+
+<div class="search-container" style="text-align:center; margin-bottom:40px;">
+    <input type="text" id="searchInput" placeholder="Search for fruits, vegetables, grains or specific items..." 
+           style="padding:12px; width:90%; max-width:500px; border:2px solid #4CAF50; border-radius:25px; outline:none; font-size:1rem;">
+    <button id="searchBtn"
+            style="padding:12px 20px; background-color:#4CAF50; border:none; color:white; font-weight:600; border-radius:25px; margin-left:10px; cursor:pointer;">
+        <i class="fas fa-search"></i> Search
+    </button>
+</div>
+
+<!-- Fruits Category -->
+<h2 style="margin:40px 0 20px 0; color:var(--primary); font-size: 50px;">Fruits</h2>
+<div class="products-grid">
+  <div class="product-card">
+    <div class="product-img"><img src="https://images.jdmagicbox.com/quickquotes/images_main/-l7xtqzdb.jpg" alt="Mango"></div>
+    <div class="product-content">
+      <h3>Mango</h3>
+      <p>Alphonso Mango – Sweet and juicy</p>
+      <p class="product-price">₹200/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://wallpapercave.com/wp/wp2145487.jpg" alt="Banana"></div>
+    <div class="product-content">
+      <h3>Banana</h3>
+      <p>Nendran Banana – Perfectly ripe</p>
+      <p class="product-price">₹50/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://png.pngtree.com/thumb_back/fh260/background/20250704/pngtree-ripe-juicy-papaya-fruit-slices-tropical-deliciousness-image_17591942.webp" alt="Papaya"></div>
+    <div class="product-content">
+      <h3>Papaya</h3>
+      <p>Organic Papaya – Sweet and soft</p>
+      <p class="product-price">₹60/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://www.healthifyme.com/blog/wp-content/uploads/2022/01/Jackfruit-1.jpg" alt="Jackfruit"></div>
+    <div class="product-content">
+      <h3>Jackfruit</h3>
+      <p>Fresh Jackfruit – Large and crunchy</p>
+      <p class="product-price">₹45/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://t3.ftcdn.net/jpg/04/63/30/50/360_F_463305057_cxC6gANdimD6YTcah6t20Mw4AHuUwLJD.jpg" alt="Muskmelon"></div>
+    <div class="product-content">
+      <h3>Muskmelon</h3>
+      <p>Fresh Muskmelon – Sweet and aromatic</p>
+      <p class="product-price">₹50/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://static.vecteezy.com/system/resources/thumbnails/037/710/289/small_2x/ai-generated-view-of-delicious-fresh-fruit-guava-on-a-white-background-photo.jpg" alt="Guava"></div>
+    <div class="product-content">
+      <h3>Guava</h3>
+      <p>Guava – Sweet and slightly tangy</p>
+      <p class="product-price">₹60/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/172388455/photo/pineapple-wallpaper.jpg?s=612x612&w=0&k=20&c=F7shu4sqGDz3b0_siHgHZ0j7sNeUHjBHVPquu2oTNFw=" alt="Pineapple"></div>
+    <div class="product-content">
+      <h3>Pineapple</h3>
+      <p>Ripe Pineapple – Juicy and tangy</p>
+      <p class="product-price">₹80/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://5.imimg.com/data5/SELLER/Default/2024/3/402888563/VB/EA/RV/15965884/apple-500x500.jpg" alt="Sapota"></div>
+    <div class="product-content">
+      <h3>Sapota</h3>
+      <p>Chikoo/Sapota – Sweet and soft</p>
+      <p class="product-price">₹70/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://c4.wallpaperflare.com/wallpaper/2/799/587/pomegranate-berries-fruit-ripe-wallpaper-preview.jpg" alt="Pomegranate"></div>
+    <div class="product-content">
+      <h3>Pomegranate</h3>
+      <p>Juicy Pomegranate – Rich in seeds</p>
+      <p class="product-price">₹120/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP3VSwn_hKw2MTXSEqlQgMN_a0tZXwOVZF4_SNLCuezJCM1lkE-Jgoo36zMtNGPCBxRxI&usqp=CAU" alt="Orange"></div>
+    <div class="product-content">
+      <h3>Orange</h3>
+      <p>Fresh Orange – Sweet and tangy</p>
+      <p class="product-price">₹90/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://w0.peakpx.com/wallpaper/750/894/HD-wallpaper-strawberries-fruits-summer.jpg" alt="Strawberry"></div>
+    <div class="product-content">
+      <h3>Strawberry</h3>
+      <p>Fresh Strawberry – Sweet and bright red</p>
+      <p class="product-price">₹250/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://c4.wallpaperflare.com/wallpaper/185/455/637/fruits-watermelon-fruit-wallpaper-preview.jpg" alt="Watermelon"></div>
+    <div class="product-content">
+      <h3>Watermelon</h3>
+      <p>Juicy Watermelon – Sweet and refreshing</p>
+      <p class="product-price">₹40/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- Vegetables Category -->
+<h2 style="margin:40px 0 20px 0; color:var(--primary); font-size:50px;">Vegetables</h2>
+<div class="products-grid">
+  <div class="product-card">
+    <div class="product-img"><img src="https://images.pexels.com/photos/533280/pexels-photo-533280.jpeg?cs=srgb&dl=pexels-pixabay-533280.jpg&fm=jpg" alt="Tomato"></div>
+    <div class="product-content">
+      <h3>Tomato</h3>
+      <p>Fresh Red Tomato – Juicy and ripe</p>
+      <p class="product-price">₹35/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://static.vecteezy.com/system/resources/previews/026/840/719/large_2x/a-bunch-of-red-onions-isolated-on-a-white-background-photo.jpeg" alt="Regular Onion"></div>
+    <div class="product-content">
+      <h3>Regular Onion</h3>
+      <p>Fresh Onion – Strong aroma, perfect for cooking</p>
+      <p class="product-price">₹45/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDEMsLXUZfFkSQ0qe43TxUZSlOf_inYpeqSg&s" alt="Baby Onion"></div>
+    <div class="product-content">
+      <h3>Baby Onion</h3>
+      <p>Small Onion – Mild taste, tender texture</p>
+      <p class="product-price">₹80/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/1175349177/photo/ripe-purple-eggplants.jpg?s=612x612&w=0&k=20&c=KeOqHB9tCrEMKxIKMj6I1Zn589n2zgWVGo5gtlCzBNI=" alt="Brinjal"></div>
+    <div class="product-content">
+      <h3>Brinjal</h3>
+      <p>Fresh Brinjal – Soft and glossy</p>
+      <p class="product-price">₹40/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://cdn.pixabay.com/photo/2017/09/02/17/46/green-beans-2707996_1280.jpg" alt="Beans"></div>
+    <div class="product-content">
+      <h3>Beans</h3>
+      <p>Green Beans – Crisp and fresh</p>
+      <p class="product-price">₹50/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://www.shopfreshandgreen.com/cdn/shop/products/Cabbage-min_2048x.png?v=1743777122" alt="Cabbage"></div>
+    <div class="product-content">
+      <h3>Cabbage</h3>
+      <p>Fresh Cabbage – Crunchy leaves, perfect for salads</p>
+      <p class="product-price">₹30/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://static.vecteezy.com/system/resources/previews/033/693/766/non_2x/photos-of-cauliflower-in-kitchen-table-ai-generated-photo.jpg" alt="Cauliflower"></div>
+    <div class="product-content">
+      <h3>Cauliflower</h3>
+      <p>Fresh Cauliflower – White, firm florets</p>
+      <p class="product-price">₹50/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://www.health.com/thmb/im3Pd8GltfFM1zcQ4VrfnmrH9Hs=/750x0/filters:no_upscale():max_bytes(150000):strip_icc()/spinach-GettyImages-1135161567-1-2000-af5a3db960f7469faa7d281ae8769156.jpg" alt="Spinach"></div>
+    <div class="product-content">
+      <h3>Spinach</h3>
+      <p>Fresh Spinach – Tender leaves, rich in iron</p>
+      <p class="product-price">₹25/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/91516166/photo/cucumber-slices-on-a-white-background.jpg?s=612x612&w=0&k=20&c=n4R8_HB2qEmTgOU3xlINv1Am2Z_Mt4CuJiITPta58vw=" alt="Cucumber"></div>
+    <div class="product-content">
+      <h3>Cucumber</h3>
+      <p>Fresh Cucumber – Crisp and hydrating</p>
+      <p class="product-price">₹35/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/1171305503/photo/okra-or-ladys-finger-in-indian-vegetable-market.jpg?s=612x612&w=0&k=20&c=f5p9EHuEyV9hJ6FYA01aGkxuKf92DZ0MuRpdQ34emhI=" alt="Ladyfinger"></div>
+    <div class="product-content">
+      <h3>Ladyfinger</h3>
+      <p>Fresh Okra – Long, tender, and firm</p>
+      <p class="product-price">₹45/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/1163094175/photo/moringa-fruit-and-leaves.jpg?s=612x612&w=0&k=20&c=zVf-SQATUKwSsJYCl1HswL79_q23emxHIFcWh-ODXhs=" alt="Drumstick"></div>
+    <div class="product-content">
+      <h3>Drumstick</h3>
+      <p>Fresh Drumsticks – Ideal for sambar</p>
+      <p class="product-price">₹50/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://images.pexels.com/photos/143133/pexels-photo-143133.jpeg?cs=srgb&dl=pexels-mali-143133.jpg&fm=jpg" alt="Carrot"></div>
+    <div class="product-content">
+      <h3>Carrot</h3>
+      <p>Fresh Carrot – Sweet and crunchy</p>
+      <p class="product-price">₹60/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+</div>
+    
+<!-- Grains / Rice Category -->
+<h2 style="margin:40px 0 20px 0; color:var(--primary); font-size:50px;">Grains / Rice</h2>
+<div class="products-grid">
+  <div class="product-card">
+    <div class="product-img"><img src="https://5.imimg.com/data5/SELLER/Default/2021/5/GA/AQ/HK/37847412/agriculture-page-0002-custom--500x500.jpg" alt="Basmati Rice"></div>
+    <div class="product-content">
+      <h3>Basmati Rice</h3>
+      <p>Long grain Basmati – Fragrant and soft after cooking</p>
+      <p class="product-price">₹120/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/1317287403/photo/eleusine-coracana-grain-or-finger-millet-also-known-as-ragi-in-india-kodo-in-nepal.jpg?s=612x612&w=0&k=20&c=-uq7ymUgkwTkdMDgpgDTam9yFVA4iQB1RFfLE-K-YTY=" alt="Ragi"></div>
+    <div class="product-content">
+      <h3>Ragi</h3>
+      <p>Finger Millet – Nutritious and high in calcium</p>
+      <p class="product-price">₹80/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://5.imimg.com/data5/MF/UA/QD/SELLER-77100760/wheat-seed-hd-2967-.jpg" alt="Wheat"></div>
+    <div class="product-content">
+      <h3>Wheat</h3>
+      <p>Whole Wheat – High quality for chapati and baking</p>
+      <p class="product-price">₹50/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://www.fortheloveofnature.in/cdn/shop/products/SonaMasooriRice_White.jpg?v=1625479977" alt="Sona Masoori"></div>
+    <div class="product-content">
+      <h3>Sona Masoori</h3>
+      <p>Medium grain rice – Light, aromatic, and fluffy</p>
+      <p class="product-price">₹90/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://thumbs.dreamstime.com/b/brown-rice-healthy-food-background-ai-generated-image-295694771.jpg" alt="Brown Rice"></div>
+    <div class="product-content">
+      <h3>Brown Rice</h3>
+      <p>Unpolished Rice – Nutritious with natural fiber</p>
+      <p class="product-price">₹100/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://images2.alphacoders.com/216/216270.jpg" alt="Maize"></div>
+    <div class="product-content">
+      <h3>Maize</h3>
+      <p>Sweet Corn – Fresh and perfect for boiling or roasting</p>
+      <p class="product-price">₹40/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/1096039106/photo/millet-groats-in-spoon-above-bowl-top-view.jpg?s=612x612&w=0&k=20&c=An8LgpCXIzEg99-RPL76CpIj70h-Ks5uaIZ-rYHVRjA=" alt="Foxtail Millet"></div>
+    <div class="product-content">
+      <h3>Foxtail Millet</h3>
+      <p>Small grain millet – Healthy and gluten-free</p>
+      <p class="product-price">₹95/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://www.rootsveyr.com/wp-content/uploads/2022/04/Kodo-millet.jpg" alt="Kodo Millet"></div>
+    <div class="product-content">
+      <h3>Kodo Millet</h3>
+      <p>High protein millet – Great for healthy meals</p>
+      <p class="product-price">₹85/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://t4.ftcdn.net/jpg/01/03/26/41/360_F_103264132_VDQIfJvaEMpL5ZjU3X9kraEJirbRCZkY.jpg" alt="Barley"></div>
+    <div class="product-content">
+      <h3>Barley</h3>
+      <p>Whole Barley – Ideal for soups and healthy porridge</p>
+      <p class="product-price">₹70/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://5.imimg.com/data5/SELLER/Default/2024/3/398591092/MM/DW/NO/4351922/domestic-pearl-millet.jpg" alt="Pearl Millet"></div>
+    <div class="product-content">
+      <h3>Pearl Millet</h3>
+      <p>Bajra – Nutritious and ideal for rotis and porridges</p>
+      <p class="product-price">₹60/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/517235679/photo/red-rice-in-wooden-bowl.jpg?s=612x612&w=0&k=20&c=YWtOD-GKEegp4OibxphlfdRo3nJtOzpAlSTplNlWzFM=" alt="Red Rice"></div>
+    <div class="product-content">
+      <h3>Red Rice</h3>
+      <p>Unpolished Red Rice – High in fiber, earthy flavor</p>
+      <p class="product-price">₹75/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://ayurshiayurveda.com/wp-content/uploads/2021/11/Red-Rice-8-1.jpg" alt="Mapillai Samba"></div>
+    <div class="product-content">
+      <h3>Mapillai Samba</h3>
+      <p>Traditional Tamil Nadu rice – Aromatic and soft when cooked</p>
+      <p class="product-price">₹110/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- Pulses / Dal Category -->
+<h2 style="margin:40px 0 20px 0; color:var(--primary); font-size:50px;">Pulses / Dal</h2>
+<div class="products-grid">
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/811955724/photo/toor-dal-or-arhar-dal-or-raw-pulses.jpg?s=612x612&w=0&k=20&c=jcb6lSsiXkmxP7_GZvaiQaleEf8ope3XhHd5MgHBya8=" alt="Toor Dal"></div>
+    <div class="product-content">
+      <h3>Toor Dal</h3>
+      <p>High-protein and premium quality</p>
+      <p class="product-price">₹120/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://img500.exportersindia.com/product_images/bc-500/2022/12/11469442/washed-moong-dal-1670841282-6668815.jpeg" alt="Moong Dal"></div>
+    <div class="product-content">
+      <h3>Moong Dal</h3>
+      <p>Light and easy to digest</p>
+      <p class="product-price">₹130/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://t3.ftcdn.net/jpg/07/04/76/00/360_F_704760071_juORCl10XsV0vDecIhI9J0hRnQhtinGr.jpg" alt="Chana Dal"></div>
+    <div class="product-content">
+      <h3>Chana Dal</h3>
+      <p>Rich in fiber and taste</p>
+      <p class="product-price">₹110/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/1216151500/photo/split-black-lentil-also-know-as-black-gram-black-urad-dal-vigna-mungo-urad-bean-in-hand.jpg?s=612x612&w=0&k=20&c=Xe018qz5pAiKYXwkppm8swb-aqqFD_UR0bD8mY2JAlk=" alt="Urad Dal"></div>
+    <div class="product-content">
+      <h3>Urad Dal</h3>
+      <p>Ideal for soups and curries</p>
+      <p class="product-price">₹140/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://www.shutterstock.com/shutterstock/videos/3546379407/thumb/1.jpg?ip=x480" alt="Masoor Dal"></div>
+    <div class="product-content">
+      <h3>Masoor Dal</h3>
+      <p>Soft and nutritious choice</p>
+      <p class="product-price">₹100/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://png.pngtree.com/thumb_back/fh260/background/20220715/pngtree-horse-gram-lentils-food-macrotyloma-uniform-horse-gram-photo-image_22471868.jpg" alt="Horse Gram"></div>
+    <div class="product-content">
+      <h3>Horse Gram</h3>
+      <p>Boosts immunity and energy</p>
+      <p class="product-price">₹90/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/647288162/photo/mung-beans-in-a-bowl.jpg?s=612x612&w=0&k=20&c=58df_gZryIRIVKX-QOYR5hquyqFxhZrVaN8g5BzXfqE=" alt="Green Gram"></div>
+    <div class="product-content">
+      <h3>Green Gram</h3>
+      <p>Healthy and light option</p>
+      <p class="product-price">₹125/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/518196924/photo/black-chickpea-in-a-bowl-with-a-spoon.jpg?s=612x612&w=0&k=20&c=9S080M9C3ZbMfA4zdyk9XF4JDRJMSS0kpmO7sVtr2Iw=" alt="Black Chana"></div>
+    <div class="product-content">
+      <h3>Black Chana</h3>
+      <p>Rich in protein and fiber</p>
+      <p class="product-price">₹95/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://t3.ftcdn.net/jpg/04/20/45/66/360_F_420456642_E9wmcPwQ33INivqNwbRk6INMj0qhSH6X.jpg" alt="Rajma"></div>
+    <div class="product-content">
+      <h3>Rajma</h3>
+      <p>Perfect for daily meals</p>
+      <p class="product-price">₹150/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://img.freepik.com/free-photo/soybean-sauce-soybean-wooden-floor-soy-sauce-food-nutrition-concept_1150-26321.jpg" alt="Soybeans"></div>
+    <div class="product-content">
+      <h3>Soybeans</h3>
+      <p>Protein-rich and versatile</p>
+      <p class="product-price">₹70/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://www.gardeningknowhow.com/wp-content/uploads/2017/09/black-eyed-peas.jpg" alt="Black Eyed Peas"></div>
+    <div class="product-content">
+      <h3>Black Eyed Peas</h3>
+      <p>Light and healthy choice</p>
+      <p class="product-price">₹85/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <div class="product-img"><img src="https://png.pngtree.com/thumb_back/fh260/background/20240811/pngtree-top-view-of-wood-spoon-with-raw-whole-red-lentils-image_16129227.jpg" alt="Red Lentils"></div>
+    <div class="product-content">
+      <h3>Red Lentils</h3>
+      <p>Soft, quick-cooking variety</p>
+      <p class="product-price">₹95/kg</p>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" style="padding:80px 0; background-color:#f0f0f0;">
+<div class="container">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Get in touch with FarmerConnect for any queries</p>
+    </div>
+    <div>
+        <p><strong>Email:</strong> info@farmerconnect.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Address:</strong> Kumbakonam, Tamil Nadu, India</p>
+    </div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3>FarmerConnect</h3>
+            <p>Empowering farmers and connecting them dwith buyers for fresh produce.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.twitter.com"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.in"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#marketplace">Marketplace</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@farmerconnect.com</p>
+            <p>Phone: +91 98765 43210</p>
+            <p>Address: Kumbakonam, Tamil Nadu, India</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2025 FarmerConnect. All rights reserved.</p>
+    </div>
+</div>
+</footer>
+<script>
+// Mobile menu toggle
+const mobileMenu = document.querySelector('.mobile-menu');
+const navLinks = document.querySelector('.nav-links');
+mobileMenu.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// Search scroll to product or category
+const searchBtn = document.getElementById('searchBtn');
+const searchInput = document.getElementById('searchInput');
+
+searchBtn.addEventListener('click', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) return;
+
+    let found = false;
+
+    // 1️⃣ Search in product cards
+    const products = document.querySelectorAll('.product-card');
+    products.forEach(product => {
+        const title = product.querySelector('h3').textContent.trim().toLowerCase();
+        if (title.includes(query)) {
+            product.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            found = true;
+        }
+    });
+
+    // 2️⃣ Search in category headings (h2)
+    const categories = document.querySelectorAll('h2');
+    categories.forEach(category => {
+        const catText = category.textContent.trim().toLowerCase();
+        if (catText.includes(query)) {
+            category.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            found = true;
+        }
+    });
+
+    // 3️⃣ If nothing found
+    if (!found) {
+        alert('No product or category found for "' + searchInput.value + '"');
+    }
+});
+
+// Optional: Enter key triggers search
+searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') searchBtn.click();
+});
+</script>
+</body>
+</html>

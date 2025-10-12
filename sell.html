@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell Products</title>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<style>
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: Arial, sans-serif; 
+}
+
+body {
+    background: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 150vh;
+}
+
+/* --- Description Box --- */
+.description-box {
+    width: 100%;
+    max-width: 100%;  /* full width left to right */
+    padding: 20px;    /* inner spacing */
+    margin: 0;        /* left edge start */
+    background-color: #c2cfd6;
+    color: black;
+    text-align: justify; /* fully justify text */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    line-height: 1.7;
+}
+
+.description-box h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    color: #1a73e8;
+}
+
+.description-box p {
+    margin-bottom: 10px;
+    text-align: justify;
+    text-justify: inter-word;
+    word-break: break-word;
+    line-height: 1.6;
+}
+
+/* English text slightly bigger */
+.description-box p span.en {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #000;
+}
+
+/* Tamil text normal */
+.description-box p span.ta {
+    font-size: 1rem;
+}
+
+/* --- Form Card --- */
+.form-card {
+    width: 100%;
+    max-width: 720px;
+    background-color: #c2cfd6;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card .container {
+    width: 100%;
+    background-color: #fff;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+/* --- Form Styling --- */
+.container {
+    background: #fff;
+    padding: 30px 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+form input, form select, form textarea, form button {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+form button {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+form button:hover {
+    background: #218838;
+}
+
+hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #ccc;
+}
+
+h3 {
+    margin-bottom: 10px;
+    color: #444;
+    font-size: 1.2rem;
+}
+
+#productList li {
+    margin: 8px 0;
+    padding: 10px 12px;
+    background: #f0f0f0;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    flex-wrap: wrap;
+}
+
+#productList li span {
+    flex: 1;
+    margin-right: 10px;
+    word-break: break-word;
+}
+
+.removeBtn {
+    flex-shrink: 0;
+    background: #dc3545;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* --- Responsive Styles --- */
+@media (max-width: 1024px) {
+    .description-box {
+        padding: 18px 20px;
+    }
+    .description-box p span.en { font-size: 1.15rem; }
+    .description-box p span.ta { font-size: 0.95rem; }
+    .container { padding: 25px 20px; }
+}
+
+@media (max-width: 768px) {
+    .description-box {
+        padding: 15px 15px;
+    }
+    .description-box p span.en { font-size: 1.1rem; }
+    .description-box p span.ta { font-size: 0.9rem; }
+    .container { padding: 20px 15px; }
+    h2 { font-size: 1.6rem; }
+    form input, form select, form textarea, form button { font-size: 15px; padding: 10px 12px; }
+    #productList li { font-size: 14px; padding: 8px 10px; }
+    .removeBtn { font-size: 12px; padding: 4px 8px; }
+}
+
+@media (max-width: 500px) {
+    .description-box {
+        padding: 12px 10px;
+    }
+    .description-box p span.en { font-size: 1rem; }
+    .description-box p span.ta { font-size: 0.85rem; }
+    .container { padding: 15px 10px; }
+    h2 { font-size: 1.4rem; }
+    form input, form select, form textarea, form button { font-size: 14px; padding: 8px 10px; }
+    #productList li { font-size: 13px; padding: 6px 8px; }
+    .removeBtn { font-size: 11px; padding: 3px 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Description Section -->
+<div class="description-box">
+  <h3>Description</h3>
+
+<p>
+  <span class="en">
+    This form allows farmers to easily sell their agricultural products online.  
+    Please start by entering your personal details — your full name, phone number, and district.  
+    Then, provide your complete address.  
+    After filling your details, you can add one or more products that you wish to sell.  
+    For each product, please mention its name, the price per kilogram, and the total quantity available.  
+    You can add multiple products using the “Add Products” button, and if needed, remove any item before submitting.  
+    Once you submit the form, all your data will be safely stored in our database for further processing.  
+    Make sure all information is correct before submitting to ensure smooth selling and communication.
+  </span>
+</p>
+
+<p>
+  <span class="ta">
+    இந்த படிவம் விவசாயிகள் தங்கள் விவசாயப் பொருட்களை ஆன்லைனில் எளிதாக விற்க உதவுகிறது.  
+    முதலில் உங்கள் தனிப்பட்ட விவரங்களை — உங்கள் முழுப் பெயர், தொலைபேசி எண், மற்றும் மாவட்டம் உள்ளிடவும்.  
+    பிறகு, உங்களை எளிதாக அணுகுவதற்காக உங்கள் முழு முகவரியையும் குறிப்பிடவும்.  
+    அதன் பின், நீங்கள் விற்க விரும்பும் பொருட்களின் விவரங்களை சேர்க்கலாம்.  
+    ஒவ்வொரு பொருளுக்கும் அதன் பெயர், ஒரு கிலோவிற்கான விலை, மற்றும் உங்களிடம் உள்ள அளவை குறிப்பிடவும்.  
+    “Add Products” பட்டனை அழுத்தி பல பொருட்களை சேர்க்கலாம்; தவறாக சேர்த்ததை நீக்கவும் முடியும்.  
+    படிவத்தை சமர்ப்பித்தவுடன், உங்கள் தகவல்கள் பாதுகாப்பாக எங்கள் தரவுத்தளத்தில் சேமிக்கப்படும் மற்றும் அடுத்த கட்ட நடவடிக்கைகளுக்கு அனுப்பப்படும்.  
+    அனைத்து விவரங்களும் சரியாக உள்ளதா என்பதை உறுதிசெய்து பின்னர் சமர்ப்பிக்கவும், இதனால் விற்பனை மற்றும் தொடர்பு எளிதாக நடைபெறும்.
+  </span>
+</p>
+</div>
+
+<!-- Form Container -->
+ <div class="form-card">
+<div class="container">
+    <h2>Sell Products</h2>
+    <form id="sellForm">
+        <input type="text" placeholder="Farmer Name (விவசாய் பெயர்)" id="farmer" required>
+        <input type="text" placeholder="Phone Number (தொலைபேசி எண்)" id="phone" required maxlength="10">
+
+        <select id="district" required>
+          <option value="">Select District (மாவட்டம்)</option>
+          <option value="Ariyalur">Ariyalur</option>
+          <option value="Chengalpattu">Chengalpattu</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Coimbatore">Coimbatore</option>
+          <option value="Cuddalore">Cuddalore</option>
+          <option value="Dharmapuri">Dharmapuri</option>
+          <option value="Dindigul">Dindigul</option>
+          <option value="Erode">Erode</option>
+          <option value="Kallakurichi">Kallakurichi</option>
+          <option value="Kancheepuram">Kancheepuram</option>
+          <option value="Karur">Karur</option>
+          <option value="Krishnagiri">Krishnagiri</option>
+          <option value="Madurai">Madurai</option>
+          <option value="Mayiladuthurai">Mayiladuthurai</option>
+          <option value="Nagapattinam">Nagapattinam</option>
+          <option value="Namakkal">Namakkal</option>
+          <option value="Perambalur">Perambalur</option>
+          <option value="Pudukkottai">Pudukkottai</option>
+          <option value="Ramanathapuram">Ramanathapuram</option>
+          <option value="Ranipet">Ranipet</option>
+          <option value="Salem">Salem</option>
+          <option value="Sivaganga">Sivaganga</option>
+          <option value="Tenkasi">Tenkasi</option>
+          <option value="Thanjavur">Thanjavur</option>
+          <option value="Theni">Theni</option>
+          <option value="Thoothukudi">Thoothukudi</option>
+          <option value="Tiruchirappalli">Tiruchirappalli</option>
+          <option value="Tirunelveli">Tirunelveli</option>
+          <option value="Tirupathur">Tirupathur</option>
+          <option value="Tiruppur">Tiruppur</option>
+          <option value="Tiruvallur">Tiruvallur</option>
+          <option value="Tiruvannamalai">Tiruvannamalai</option>
+          <option value="Tiruvarur">Tiruvarur</option>
+          <option value="Vellore">Vellore</option>
+          <option value="Viluppuram">Viluppuram</option>
+          <option value="Virudhunagar">Virudhunagar</option>
+        </select>
+
+        <!-- ✅ Address box -->
+        <textarea id="address" placeholder="Address (முகவரி)" required></textarea>
+
+        <hr>
+        <h3>Add Products</h3>
+        <input type="text" placeholder="Product Name (பொருளின் பெயர்)" id="name">
+        <input type="number" placeholder="Price /kg (விலை /கிலோ)" id="price" min="1" step="1">
+        <input type="number" placeholder="Unit (அளவு)" id="unit" min="1" step="1">
+        <button type="button" id="addProduct">+ Add Products (பொருள்கள் சேர்க்கவும்)</button>
+
+        <ul id="productList"></ul>
+
+        <button type="submit" style="margin-top:20px;">Submit All Products (அனைத்து பொருட்களையும் சமர்ப்பிக்கவும்)</button>
+    </form>
+</div>
+
+<script>
+// FIREBASE CONFIG
+const firebaseConfig = {
+    apiKey: "AIzaSyDChK1acOfOTvjfo2gIPFXaJ6K9Y1JQTqc",
+    authDomain: "agriculture-db085.firebaseapp.com",
+    databaseURL: "https://agriculture-db085-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "agriculture-db085",
+    storageBucket: "agriculture-db085.appspot.com",
+    messagingSenderId: "29009904309",
+    appId: "1:29009904309:web:a2839294a1dd1834d3b4fc"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+let products = [];
+
+// Phone validation
+const phoneInput = document.getElementById('phone');
+phoneInput.addEventListener('input', () => {
+    if (/^\d{10}$/.test(phoneInput.value)) phoneInput.setCustomValidity('');
+    else phoneInput.setCustomValidity('Please enter a 10-digit phone number');
+});
+
+// Add product
+document.getElementById('addProduct').addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim();
+    const price = document.getElementById('price').value;
+    const unit = document.getElementById('unit').value;
+
+    if (!name || !price || !unit) { alert('Fill all product details'); return; }
+
+    products.push({ name, price, unit });
+    renderProducts();
+
+    document.getElementById('name').value = '';
+    document.getElementById('price').value = '';
+    document.getElementById('unit').value = '';
+});
+
+// Render products list
+function renderProducts() {
+    const ul = document.getElementById('productList');
+    ul.innerHTML = '';
+
+    products.forEach((p, i) => {
+        const li = document.createElement('li');
+        const textSpan = document.createElement('span');
+        textSpan.textContent = `${p.name} - ${p.unit} kg  ₹${p.price}/kg`;
+        li.appendChild(textSpan);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.textContent = 'Remove';
+        removeBtn.classList.add('removeBtn');
+
+        removeBtn.addEventListener('click', () => {
+            if(confirm(`Do you really want to remove "${p.name}"?`)){
+                products.splice(i,1);
+                renderProducts();
+            }
+        });
+
+        li.appendChild(removeBtn);
+        ul.appendChild(li);
+    });
+}
+
+// Form submission
+document.getElementById('sellForm').addEventListener('submit', e => {
+    e.preventDefault();
+
+    const farmer = document.getElementById('farmer').value.trim();
+    const phone = phoneInput.value.trim();
+    const district = document.getElementById('district').value;
+    const address = document.getElementById('address').value.trim();
+
+    if (!/^\d{10}$/.test(phone)) { phoneInput.reportValidity(); return; }
+    if (products.length === 0) { alert('Add at least one product'); return; }
+
+    const data = { farmer, phone, district, address, products };
+    db.ref('bulkProducts').push(data);
+
+    alert('All products submitted successfully!');
+    document.getElementById('sellForm').reset();
+    products = [];
+    renderProducts();
+});
+</script>
+
+</body>
+</html>

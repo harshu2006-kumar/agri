@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Sell & Orders</title>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f7f7f7; }
+.container { max-width:1200px; margin:20px auto; padding:20px; }
+h2 { text-align:center; margin-bottom:20px; color:#333; }
+.tabs { display:flex; justify-content:center; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+.tab-btn { padding:10px 20px; cursor:pointer; border:none; border-radius:5px; background:#ccc; font-weight:bold; }
+.tab-btn.active { background:#4CAF50; color:#fff; }
+.table-wrapper { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; margin-bottom:30px; table-layout: auto; }
+th, td { padding:10px; border:1px solid #ccc; text-align:left; word-wrap: break-word; }
+th { background:#4CAF50; color:#fff; }
+tr:nth-child(even){ background:#f2f2f2; }
+.deleteBtn { background:#dc3545; color:#fff; border:none; padding:6px 12px; cursor:pointer; border-radius:4px; }
+.editBtn { background:#007bff; color:#fff; border:none; padding:6px 12px; cursor:pointer; border-radius:4px; margin-right:5px; }
+@media(max-width:1024px){
+    th, td { padding:8px; font-size:14px; }
+    .tab-btn { padding:8px 14px; font-size:14px; }
+}
+@media(max-width:768px){
+    th, td { padding:6px; font-size:13px; }
+    .tab-btn { padding:6px 10px; font-size:13px; }
+}
+@media(max-width:500px){
+    th, td { padding:5px; font-size:12px; }
+    .tab-btn { padding:5px 8px; font-size:12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>View Sell & Orders Data</h2>
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="sellTab">Sell Products</button>
+        <button class="tab-btn" data-tab="orderTab">Orders</button>
+    </div>
+
+    <!-- Sell Products Table -->
+    <div id="sellTab" class="tab-content">
+        <div class="table-wrapper">
+            <table id="sellTable">
+                <thead>
+                    <tr>
+                        <th>Farmer</th>
+                        <th>Phone</th>
+                        <th>District</th>
+                        <th>Address</th>
+                        <th>Products</th>
+                        <th>Status</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div id="orderTab" class="tab-content" style="display:none;">
+        <div class="table-wrapper">
+            <table id="orderTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Products</th>
+                        <th>Slot</th>
+                        <th>Payment</th>
+                        <th>Total Cost</th>
+                        <th>Status</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// FIREBASE CONFIG
+const firebaseConfig = {
+    apiKey: "AIzaSyDChK1acOfOTvjfo2gIPFXaJ6K9Y1JQTqc",
+    authDomain: "agriculture-db085.firebaseapp.com",
+    databaseURL: "https://agriculture-db085-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "agriculture-db085",
+    storageBucket: "agriculture-db085.appspot.com",
+    messagingSenderId: "29009904309",
+    appId: "1:29009904309:web:a2839294a1dd1834d3b4fc"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// Tab switching
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+tabBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+        tabBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        tabContents.forEach(tc=>tc.style.display='none');
+        document.getElementById(btn.dataset.tab).style.display='block';
+    });
+});
+
+// Load Sell Products
+const sellTableBody = document.querySelector('#sellTable tbody');
+db.ref('bulkProducts').on('value', snapshot=>{
+    sellTableBody.innerHTML = '';
+    snapshot.forEach(child=>{
+        const data = child.val();
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${data.farmer}</td>
+            <td>${data.phone}</td>
+            <td>${data.district}</td>
+            <td>${data.address}</td>
+            <td>${data.products.map(p=>`${p.name}(${p.unit}kg @ ₹${p.price})`).join(', ')}</td>
+            <td>${data.Status || 'Pending'}</td>
+            <td><button class="editBtn" onclick="editSell('${child.key}', this)">Edit</button></td>
+            <td><button class="deleteBtn" onclick="deleteSell('${child.key}')">Delete</button></td>
+        `;
+        sellTableBody.appendChild(tr);
+    });
+});
+
+// Delete Sell
+function deleteSell(id){
+    if(confirm('Are you sure to delete this sell entry?')){
+        db.ref('bulkProducts/'+id).remove();
+    }
+}
+
+// Edit Sell - only Status
+function editSell(id, btn){
+    const row = btn.closest('tr');
+    const statusCell = row.children[5];
+    const currentStatus = statusCell.textContent;
+    const newStatus = prompt("Update Status:", currentStatus);
+    if(newStatus !== null){
+        db.ref('bulkProducts/'+id).update({ Status: newStatus });
+    }
+}
+
+// Load Orders
+// Load Orders
+const orderTableBody = document.querySelector('#orderTable tbody');
+db.ref('orders').on('value', snapshot=>{
+    orderTableBody.innerHTML = '';
+    snapshot.forEach(child=>{
+        const data = child.val();
+
+        // Ensure Products array exists (handle Offline & Online)
+        const products = data.Products || data.products || [];
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${data.Name || data.name}</td>
+            <td>${data.Phone || data.phone}</td>
+            <td>${data.Email || data.email}</td>
+            <td>${data.Address || data.address}</td>
+            <td>${products.map(p=>`${p.name}(${p.quantity})`).join(', ')}</td>
+            <td>${data.Slot || data.slot}</td>
+            <td>${data.PaymentMethod || data.paymentMethod}</td>
+            <td>₹${data.TotalCost || data.total}</td>
+            <td>${data.Status || data.status || 'Pending'}</td>
+            <td><button class="editBtn" onclick="editOrder('${child.key}', this)">Edit</button></td>
+            <td><button class="deleteBtn" onclick="deleteOrder('${child.key}')">Delete</button></td>
+        `;
+        orderTableBody.appendChild(tr);
+    });
+});
+
+// Delete Order
+function deleteOrder(id){
+    if(confirm('Are you sure to delete this order?')){
+        db.ref('orders/'+id).remove();
+    }
+}
+
+// Edit Order - only Status
+function editOrder(id, btn){
+    const row = btn.closest('tr');
+    const statusCell = row.children[8];
+    const currentStatus = statusCell.textContent;
+    const newStatus = prompt("Update Status:", currentStatus);
+    if(newStatus !== null){
+        db.ref('orders/'+id).update({ Status: newStatus });
+    }
+}
+</script>
+
+</body>
+</html>

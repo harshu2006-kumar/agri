@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Farmer Orders</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial,sans-serif; background:#f7f7f7; margin:0; padding:0; }
+.container { max-width:1000px; margin:40px auto; padding:28px 20px; background:#fff; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.1); }
+.section-title { text-align:center; margin-bottom:24px; }
+.section-title h2 { font-size:2rem; margin-bottom:6px; }
+.section-title p { color:#555; }
+form { display:flex; flex-direction:column; gap:14px; }
+form input, form select, form textarea, .btn { padding:12px; border-radius:8px; border:1px solid #ccc; font-size:1rem; width:100%; }
+form textarea { resize:none; }
+.btn { background: linear-gradient(135deg,#4CAF50,#81C784); color:#fff; border:none; cursor:pointer; transition: transform .2s ease; font-size:1rem; }
+.btn:hover { transform: translateY(-2px); }
+.productOptions { display:flex; flex-direction:column; gap:8px; }
+.productOptions label { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; }
+.productOptions input[type="checkbox"] { width:18px; height:18px; margin:0; }
+.product-item { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.product-item input[type="number"] { width:80px; padding:6px; border-radius:6px; border:1px solid #ccc; }
+#totalCost { font-weight:bold; font-size:1.2rem; margin-top:15px; display:none; }
+@media(max-width:768px){ .container{ margin:28px 14px; padding:22px 14px; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="section-title">
+    <h2>Place Your Order</h2>
+    <p>Submit your produce order</p>
+  </div>
+
+  <form id="orderForm" novalidate>
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number (10 digits)" maxlength="10" required>
+    <input type="email" id="email" placeholder="Email (optional)">
+    <textarea id="address" placeholder="Delivery Address" rows="3" required></textarea>
+
+    <div id="productsWrapper">
+      <label>Select Products:</label>
+  <h3>Fruits</h3>
+  <div class="productOptions">
+    <label><input type="checkbox" value="Organic Mangoes"> Organic Mangoes <span class="price">₹150/kg</span></label>
+    <label><input type="checkbox" value="Bananas"> Bananas <span class="price">₹40/kg</span></label>
+    <label><input type="checkbox" value="Papaya"> Papaya <span class="price">₹50/kg</span></label>
+    <label><input type="checkbox" value="Apples"> Apples <span class="price">₹120/kg</span></label>
+    <label><input type="checkbox" value="Oranges"> Oranges <span class="price">₹80/kg</span></label>
+    <label><input type="checkbox" value="Grapes"> Grapes <span class="price">₹100/kg</span></label>
+    <label><input type="checkbox" value="Pineapple"> Pineapple <span class="price">₹60/kg</span></label>
+    <label><input type="checkbox" value="Watermelon"> Watermelon <span class="price">₹30/kg</span></label>
+    <label><input type="checkbox" value="Guava"> Guava <span class="price">₹70/kg</span></label>
+    <label><input type="checkbox" value="Strawberries"> Strawberries <span class="price">₹250/kg</span></label>
+    <label><input type="checkbox" value="Chikoo"> Chikoo <span class="price">₹90/kg</span></label>
+    <label><input type="checkbox" value="Pomegranate"> Pomegranate <span class="price">₹200/kg</span></label>
+  </div>
+
+  <h3>Vegetables</h3>
+  <div class="productOptions">
+    <label><input type="checkbox" value="Carrots"> Carrots <span class="price">₹60/kg</span></label>
+    <label><input type="checkbox" value="Tomatoes"> Tomatoes <span class="price">₹50/kg</span></label>
+    <label><input type="checkbox" value="Green Chilies"> Green Chilies <span class="price">₹80/kg</span></label>
+    <label><input type="checkbox" value="Cabbage"> Cabbage <span class="price">₹40/kg</span></label>
+    <label><input type="checkbox" value="Spinach"> Spinach <span class="price">₹30/bundle</span></label>
+    <label><input type="checkbox" value="Beans"> Beans <span class="price">₹70/kg</span></label>
+    <label><input type="checkbox" value="Cauliflower"> Cauliflower <span class="price">₹50/kg</span></label>
+    <label><input type="checkbox" value="Pumpkin"> Pumpkin <span class="price">₹35/kg</span></label>
+    <label><input type="checkbox" value="Beetroot"> Beetroot <span class="price">₹60/kg</span></label>
+    <label><input type="checkbox" value="Ladyfinger"> Ladyfinger <span class="price">₹45/kg</span></label>
+    <label><input type="checkbox" value="Onions"> Onions <span class="price">₹40/kg</span></label>
+    <label><input type="checkbox" value="Potatoes"> Potatoes <span class="price">₹35/kg</span></label>
+  </div>
+
+  <h3>Grains</h3>
+  <div class="productOptions">
+    <label><input type="checkbox" value="Premium Wheat"> Premium Wheat <span class="price">₹45/kg</span></label>
+    <label><input type="checkbox" value="Basmati Rice"> Basmati Rice <span class="price">₹120/kg</span></label>
+    <label><input type="checkbox" value="Oats"> Oats <span class="price">₹100/kg</span></label>
+    <label><input type="checkbox" value="Barley"> Barley <span class="price">₹50/kg</span></label>
+    <label><input type="checkbox" value="Ragi"> Ragi <span class="price">₹60/kg</span></label>
+    <label><input type="checkbox" value="Millets"> Millets <span class="price">₹70/kg</span></label>
+    <label><input type="checkbox" value="Maize"> Maize <span class="price">₹40/kg</span></label>
+    <label><input type="checkbox" value="Quinoa"> Quinoa <span class="price">₹250/kg</span></label>
+    <label><input type="checkbox" value="Brown Rice"> Brown Rice <span class="price">₹90/kg</span></label>
+    <label><input type="checkbox" value="Cornflakes"> Cornflakes <span class="price">₹150/pack</span></label>
+    <label><input type="checkbox" value="Wheat Flour"> Wheat Flour <span class="price">₹45/kg</span></label>
+    <label><input type="checkbox" value="Rice Flour"> Rice Flour <span class="price">₹50/kg</span></label>
+  </div>
+
+  <h3>Pulses</h3>
+  <div class="productOptions">
+    <label><input type="checkbox" value="Toor Dal"> Toor Dal <span class="price">₹120/kg</span></label>
+    <label><input type="checkbox" value="Moong Dal"> Moong Dal <span class="price">₹130/kg</span></label>
+    <label><input type="checkbox" value="Chana Dal"> Chana Dal <span class="price">₹100/kg</span></label>
+    <label><input type="checkbox" value="Urad Dal"> Urad Dal <span class="price">₹150/kg</span></label>
+    <label><input type="checkbox" value="Masoor Dal"> Masoor Dal <span class="price">₹110/kg</span></label>
+    <label><input type="checkbox" value="Kidney Beans"> Kidney Beans <span class="price">₹160/kg</span></label>
+    <label><input type="checkbox" value="Black Eyed Peas"> Black Eyed Peas <span class="price">₹140/kg</span></label>
+    <label><input type="checkbox" value="Lentils"> Lentils <span class="price">₹100/kg</span></label>
+    <label><input type="checkbox" value="Green Gram"> Green Gram <span class="price">₹130/kg</span></label>
+    <label><input type="checkbox" value="Bengal Gram"> Bengal Gram <span class="price">₹120/kg</span></label>
+    <label><input type="checkbox" value="Soybeans"> Soybeans <span class="price">₹150/kg</span></label>
+    <label><input type="checkbox" value="Peas"> Peas <span class="price">₹90/kg</span></label>
+      </div>
+    </div>
+
+    <div id="totalCost">Total Cost: ₹0</div>
+
+    <select id="slot" required>
+      <option value="">Select Delivery Slot</option>
+      <option value="Morning">Morning</option>
+      <option value="Afternoon">Afternoon</option>
+      <option value="Evening">Evening</option>
+    </select>
+
+    <select id="paymentMethod" required>
+      <option value="">Select Payment Method</option>
+      <option value="Offline">Cash on Delivery</option>
+      <option value="Online">Online Payment</option>
+    </select>
+
+    <textarea id="instructions" placeholder="Special Instructions (optional)"></textarea>
+    <button type="submit" class="btn">Place Order</button>
+  </form>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDChK1acOfOTvjfo2gIPFXaJ6K9Y1JQTqc",
+  authDomain: "agriculture-db085.firebaseapp.com",
+  databaseURL: "https://agriculture-db085-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "agriculture-db085",
+  storageBucket: "agriculture-db085.appspot.com",
+  messagingSenderId: "29009904309",
+  appId: "1:29009904309:web:a2839294a1dd1834d3b4fc"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const form = document.getElementById('orderForm');
+const phoneEl = document.getElementById('phone');
+const nameEl = document.getElementById('name');
+const emailEl = document.getElementById('email');
+const addressEl = document.getElementById('address');
+const slotEl = document.getElementById('slot');
+const instructionsEl = document.getElementById('instructions');
+const paymentMethodEl = document.getElementById('paymentMethod');
+const totalCostDiv = document.getElementById('totalCost');
+
+let selectedProducts = [];
+
+function isPhoneValid(val){ return /^\d{10}$/.test(val); }
+phoneEl.addEventListener('input', ()=>{ phoneEl.value = phoneEl.value.replace(/\D/g,'').slice(0,10); });
+
+document.querySelectorAll('.productOptions input[type="checkbox"]').forEach(chk=>{
+  chk.addEventListener('change', ()=>{
+    const label = chk.parentElement;
+    if(chk.checked){
+      const qty = document.createElement('input');
+      qty.type = 'number';
+      qty.min = 0.25;
+      qty.step = 0.25;
+      qty.value = 0.25;
+      qty.required = true;
+
+      const wrapper = document.createElement('div');
+      wrapper.classList.add('product-item');
+      wrapper.dataset.product = chk.value;
+
+      label.parentElement.replaceChild(wrapper,label);
+      wrapper.appendChild(label);
+      wrapper.appendChild(qty);
+
+      selectedProducts.push({chk, qty});
+    }else{
+      const wrapper = document.querySelector(`.product-item[data-product="${chk.value}"]`);
+      if(wrapper){ wrapper.parentElement.replaceChild(label, wrapper); }
+      selectedProducts = selectedProducts.filter(p=>p.chk!==chk);
+    }
+    updateTotal();
+  });
+});
+
+function getPrice(label){ 
+  return parseFloat(label.querySelector('.price').innerText.replace(/[^0-9.]/g,'')); 
+}
+
+function updateTotal(){
+  let total = 0;
+  selectedProducts.forEach(p=>{
+    const qty = parseFloat(p.qty.value || 0);
+    if(qty > 0){ total += getPrice(p.chk.parentElement) * qty; }
+  });
+  if(total > 0){
+    totalCostDiv.style.display = 'block';
+    totalCostDiv.innerHTML = 'Total Cost: ₹' + total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }else{ totalCostDiv.style.display = 'none'; }
+}
+
+document.addEventListener('input', e=>{
+  if(e.target.matches('.product-item input[type="number"]')) updateTotal();
+});
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+
+  if(!nameEl.value.trim()){ alert('Enter Name'); return; }
+  if(!isPhoneValid(phoneEl.value)){ alert('Enter valid Phone'); return; }
+  if(emailEl.value && !emailEl.checkValidity()){ alert('Enter valid Email'); return; }
+  if(!addressEl.value.trim()){ alert('Enter Address'); return; }
+  if(selectedProducts.length === 0){ alert('Select Products'); return; }
+  if(!slotEl.value){ alert('Select Slot'); return; }
+  if(!paymentMethodEl.value){ alert('Select Payment'); return; }
+  for(const p of selectedProducts){
+    if(!p.qty.value || p.qty.value <= 0){ alert('Enter valid quantities'); return; }
+  }
+
+  const total = parseFloat(totalCostDiv.innerText.replace(/[^0-9.]/g,'')) || 0;
+  const orderData = {
+    Name: nameEl.value.trim(),
+    Phone: phoneEl.value,
+    Email: emailEl.value.trim() || 'None',
+    Address: addressEl.value.trim(),
+    Products: selectedProducts.map(p => ({name: p.chk.value, quantity: parseFloat(p.qty.value)})),
+    Slot: slotEl.value,
+    Instructions: instructionsEl.value.trim() || 'None',
+    TotalCost: total.toFixed(2),
+    PaymentMethod: paymentMethodEl.value,
+    OrderTime: new Date().toLocaleString(),
+    Status: 'Pending'
+  };
+
+if(paymentMethodEl.value === 'Offline') {
+  db.ref('orders').push(orderData)
+    .then(() => {
+      alert('Order placed successfully! Your products will reach you soon.');
+      form.reset();
+      selectedProducts = [];
+      totalCostDiv.style.display = 'none';
+      // Redirect to index.html
+      window.location.href = 'index.html';
+    })
+    .catch(err => { alert('Error: ' + err.message); });
+} else if(paymentMethodEl.value === 'Online') {
+  // Store in sessionStorage and go to pay.html
+  sessionStorage.setItem('orderData', JSON.stringify(orderData));
+  window.location.href = 'pay.html'; // On pay.html, after payment, redirect to index.html
+}
+});
+</script>
+</body>
+</html>

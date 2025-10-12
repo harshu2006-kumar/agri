@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Payment</title>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<style>
+/* Base Styles */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 700px;
+  width: 100%;
+  background: #fff;
+  padding: 35px 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+h2 {
+  margin-bottom: 25px;
+  color: #388e3c;
+  font-size: 2rem;
+}
+
+#orderSummary {
+  text-align: left;
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  max-height: 250px;
+  overflow-y: auto;
+  font-size: 1rem;
+}
+
+#orderSummary p,
+#orderSummary li {
+  margin-bottom: 10px;
+  word-wrap: break-word;
+}
+
+#orderSummary ul {
+  padding-left: 20px;
+}
+
+#totalCost {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2e7d32;
+  margin-bottom: 20px;
+  word-wrap: break-word;
+}
+
+#qrCode {
+  margin: 20px 0;
+  border: 4px solid #c8e6c9;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+}
+
+.btn {
+  padding: 15px 25px;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, #4CAF50, #81C784);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #388e3c, #66bb6a);
+}
+
+/* Scrollbar for order summary */
+#orderSummary::-webkit-scrollbar {
+  width: 6px;
+}
+#orderSummary::-webkit-scrollbar-thumb {
+  background-color: #81c784;
+  border-radius: 3px;
+}
+#orderSummary::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+/* Responsive Media Queries */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .container {
+    padding: 30px 20px;
+  }
+  h2 {
+    font-size: 1.8rem;
+  }
+  #orderSummary {
+    max-height: 220px;
+  }
+  #totalCost {
+    font-size: 1.2rem;
+  }
+  .btn {
+    font-size: 1rem;
+    padding: 13px 20px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  .container {
+    padding: 25px 15px;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  #orderSummary {
+    max-height: 200px;
+    padding: 15px;
+  }
+  #totalCost {
+    font-size: 1.1rem;
+  }
+  #qrCode {
+    max-width: 200px;
+    margin: 15px 0;
+  }
+  .btn {
+    font-size: 0.95rem;
+    padding: 12px 18px;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+  h2 {
+    font-size: 1.3rem;
+  }
+  #orderSummary {
+    max-height: 180px;
+    font-size: 0.9rem;
+  }
+  #totalCost {
+    font-size: 1rem;
+  }
+  #qrCode {
+    max-width: 180px;
+  }
+  .btn {
+    font-size: 0.9rem;
+    padding: 10px 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Pay Online</h2>
+  <div id="orderSummary"></div>
+  <div id="totalCost"></div>
+  <img id="qrCode" src="" alt="UPI QR Code" width="250">
+  <button id="payBtn" class="btn">Pay Now</button>
+  <button id="placeOrderBtn" class="btn">Place Order</button>
+</div>
+
+<script>
+// Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyDChK1acOfOTvjfo2gIPFXaJ6K9Y1JQTqc",
+  authDomain: "agriculture-db085.firebaseapp.com",
+  databaseURL: "https://agriculture-db085-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "agriculture-db085",
+  storageBucket: "agriculture-db085.appspot.com",
+  messagingSenderId: "29009904309",
+  appId: "1:29009904309:web:a2839294a1dd1834d3b4fc"
+};
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+// Get orderData from sessionStorage
+const orderData = JSON.parse(sessionStorage.getItem('orderData') || '{}');
+const summaryDiv = document.getElementById('orderSummary');
+const totalDiv = document.getElementById('totalCost');
+
+if(orderData && orderData.Name){
+  let summaryHTML = `<p><strong>Name:</strong> ${orderData.Name}</p>
+  <p><strong>Phone:</strong> ${orderData.Phone}</p>
+  <p><strong>Email:</strong> ${orderData.Email}</p>
+  <p><strong>Address:</strong> ${orderData.Address}</p>
+  <p><strong>Delivery Slot:</strong> ${orderData.Slot}</p>
+  <p><strong>Products:</strong></p><ul>`;
+  orderData.Products.forEach(p => summaryHTML += `<li>${p.name} - Qty: ${p.quantity}</li>`);
+  summaryHTML += `</ul><p><strong>Instructions:</strong> ${orderData.Instructions}</p>`;
+  summaryDiv.innerHTML = summaryHTML;
+  totalDiv.innerText = `Total Cost: ₹${parseFloat(orderData.TotalCost).toFixed(2)}`;
+
+  // Generate QR Code
+  document.getElementById('qrCode').src = `https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=harshinidsm06@okhdfcbank&pn=Harshini&tn=FarmOrder&am=${parseFloat(orderData.TotalCost).toFixed(2)}&cu=INR&size=250x250`;
+}
+
+// Pay Now
+document.getElementById('payBtn').addEventListener('click', () => {
+  if(!orderData || !orderData.Name){ alert('No order data found!'); return; }
+  const upiUrl = `upi://pay?pa=harshinidsm06@okhdfcbank&pn=Harshini&tn=FarmOrder&am=${parseFloat(orderData.TotalCost).toFixed(2)}&cu=INR`;
+  window.location.href = upiUrl;
+  alert('After payment, click "Place Order" to confirm.');
+});
+
+// Place Order
+document.getElementById('placeOrderBtn').addEventListener('click', async () => {
+  if(!orderData || !orderData.Name){
+    alert('Order data not found. Please go back and place your order again.');
+    return;
+  }
+
+  const btn = document.getElementById('placeOrderBtn');
+  btn.innerText = 'Placing Order...';
+  btn.disabled = true;
+
+  try {
+    await database.ref('orders').push({
+      name: orderData.Name,
+      phone: orderData.Phone,
+      email: orderData.Email,
+      address: orderData.Address,
+      slot: orderData.Slot,
+      instructions: orderData.Instructions,
+      total: parseFloat(orderData.TotalCost).toFixed(2),
+      products: orderData.Products,
+      status: 'Pending Verification',
+      paymentMethod: 'Online',
+      timestamp: new Date().toISOString()
+    });
+
+    alert('✅ Order placed successfully!');
+    sessionStorage.removeItem('orderData');
+    window.location.href = 'index.html';
+  } catch(err){
+    alert('❌ Error placing order: ' + err.message);
+    btn.innerText = 'Place Order';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmerConnect - Direct Farmer to Buyer Marketplace</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #4CAF50;
+    --primary-dark: #388E3C;
+    --secondary: #FF9800;
+    --light: #F5F5F5;
+    --dark: #333;
+    --gray: #757575;
+    --white: #FFFFFF;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    line-height:1.6;
+}
+
+.container {
+    width:90%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 15px;
+}
+
+section {
+    padding:60px 0;
+}
+
+.btn {
+    display:inline-block;
+    padding:12px 24px;
+    background-color:var(--primary);
+    color:var(--white);
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:600;
+    transition:all 0.3s ease;
+    text-decoration:none;
+}
+
+.btn:hover {
+    background-color:var(--primary-dark);
+    transform:translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+    background-color:#F57C00;
+}
+
+.section-title {
+    text-align:center;
+    margin-bottom:40px;
+    color:var(--primary-dark);
+}
+
+.section-title h2 {
+    font-size:2.5rem;
+    margin-bottom:15px;
+}
+
+.section-title p {
+    font-size:1.1rem;
+    color:var(--gray);
+    max-width:700px;
+    margin:0 auto;
+}
+
+header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo .about-btn {
+    margin-right: 10px;
+    transform: translateX(-10px);
+}
+
+.about-btn {
+    background-color: #2b7a0b;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+}
+
+.about-btn:hover {
+    background-color: #256409;
+    transform: scale(1.05);
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-left: 5px;
+}
+
+.nav-links {
+    display:flex;
+    list-style:none;
+}
+
+.nav-links li {
+    margin-left:30px;
+}
+
+.nav-links a {
+    text-decoration:none;
+    color: var(--dark);
+    font-weight:500;
+    transition:color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color:var(--primary);
+}
+
+.mobile-menu {
+    display:none;
+    font-size:1.5rem;
+    cursor:pointer;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    background: url('https://wallpaperaccess.com/full/137588.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 80px;
+}
+
+.hero-content h2 {
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.hero-content p {
+    font-size:1.2rem;
+    margin-bottom:30px;
+}
+
+/* Features */
+.features-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.feature-card {
+    background-color: var(--white);
+    border-radius:8px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform:translateY(-10px);
+}
+
+.feature-icon {
+    font-size:3rem;
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.feature-card h3 {
+    font-size:1.5rem;
+    margin-bottom:15px;
+    color:var(--primary-dark);
+}
+
+/* Weather */
+.weather {
+    background-color:var(--primary-dark);
+    color:var(--white);
+}
+
+.weather-input {
+    margin-top: 15px;
+    margin-bottom:10px;
+    display:flex;
+    gap:10px;
+}
+
+.weather-input input {
+    flex:1;
+    padding:10px;
+    border-radius:4px;
+    border:1px solid #ccc;
+}
+
+.weather-container {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.weather-content {
+    flex:1;
+    min-width:300px;
+    padding-right:30px;
+}
+
+.weather-content h2 {
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+.weather-widget {
+    flex:1;
+    min-width:300px;
+    background-color:var(--white);
+    border-radius:8px;
+    padding:20px;
+    color:var(--dark);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.weather-info {
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.weather-temp {
+    font-size:3rem;
+    font-weight:bold;
+}
+
+.weather-details {
+    text-align:right;
+}
+
+.forecast {
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    overflow-x:auto;
+}
+
+.forecast-day {
+    text-align:center;
+    min-width:70px;
+    padding:10px 5px;
+}
+
+.forecast-day p {
+    margin:5px 0;
+}
+
+.forecast-temp {
+    font-weight:bold;
+}
+
+.forecast-icon {
+    font-size:1.5rem;
+    margin:5px 0;
+}
+
+/* Schemes */
+.schemes-container {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.scheme-card {
+    background-color:var(--white);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.scheme-img {
+    height:200px;
+    background-color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--white);
+    font-size:4rem;
+}
+
+#schemes .scheme-content {
+    padding: 25px;
+}
+
+#schemes .scheme-content .btn {
+    padding: 15px 30px;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.scheme-content h3 {
+    color:var(--primary-dark);
+    margin-bottom:10px;
+}
+
+/* Marketplace */
+.marketplace {
+    background-color:#f9f9f9;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 450px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.product-img {
+    height: 250px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #E8F5E9;
+    overflow: hidden;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.product-content h3 {
+    font-size: 1.4rem;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.product-content h4 {
+    font-size: 1.4rem;
+    color: #4CAF50;
+    margin-bottom: 8px;
+}
+
+.product-content p {
+    font-size: 0.95rem;
+    color: var(--gray);
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-weight:bold;
+    color:var(--primary);
+    font-size:1.2rem;
+    margin:10px 0;
+}
+
+.btn {
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(rgba(0,128,0,0.6), rgba(0,128,0,0.6)), #333;
+    color: var(--white);
+    padding: 60px 0 30px;
+}
+
+.footer-container {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.footer-col h3 {
+    font-size:1.5rem;
+    margin-bottom:20px;
+    color:var(--secondary);
+}
+
+.footer-col p, .footer-col li {
+    margin-bottom:10px;
+}
+
+.footer-col ul {list-style:none;}
+
+.footer-col a {
+    color:var(--light);
+    text-decoration:none;
+    transition:color 0.3s ease;
+}
+
+.footer-col a:hover {color:var(--secondary);}
+
+.social-icons {display:flex; gap:15px; margin-top:20px;}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    color: white;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    background-color: var(--secondary);
+    transform: translateY(-3px) scale(1.1);
+    color: white;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .social-icons a:hover {
+        transform: none;
+    }
+}
+
+.copyright {
+    text-align:center;
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* Mobile menu */
+@media(max-width:768px){
+    .nav-links {
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:80px;
+        left:0;
+        width:100%;
+        background-color:var(--white);
+        box-shadow:0 5px 10px rgba(0,0,0,0.1);
+        padding:20px;
+    }
+    .nav-links.active{display:flex;}
+    .nav-links li{margin:10px 0;}
+    .mobile-menu{display:block;}
+    .hero-content h2{font-size:2.5rem;}
+    .section-title h2{font-size:2rem;}
+    .weather-container{flex-direction:column;}
+    .weather-content{padding-right:0; margin-bottom:30px;}
+}
+
+/* Hero Chatbot */
+.chatbot-icon {
+    position: absolute;
+    top: 90px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 30px;
+    padding: 5px 10px;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.chatbot-icon:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.chatbot-icon .chatbot-label {
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+.chatbot-icon i {font-size: 1.5rem;}
+
+/* Fully Responsive Breakpoints */
+
+/* Mobile: <=600px */
+@media (max-width: 600px) {
+    .features-grid {grid-template-columns:1fr;}
+    .schemes-container {grid-template-columns:1fr;}
+    .products-grid {grid-template-columns:1fr;}
+    .product-card {min-height: 400px;}
+    .product-img {height: 180px;}
+    .hero-content h2 {font-size:2rem;}
+    .hero-content p {font-size:1rem;}
+    .hero-buttons .btn {padding:8px 12px; font-size:0.9rem;}
+    .section-title h2 {font-size:1.8rem;}
+    .section-title p {font-size:0.95rem;}
+}
+
+/* Tablet: 601px - 900px */
+@media (min-width: 601px) and (max-width: 900px) {
+    .features-grid {grid-template-columns:repeat(2,1fr);}
+    .schemes-container {grid-template-columns:repeat(2,1fr);}
+    .products-grid {grid-template-columns:repeat(2,1fr);}
+    .product-card {min-height: 420px;}
+    .product-img {height: 220px;}
+    .hero-content h2 {font-size:2.5rem;}
+    .hero-content p {font-size:1.1rem;}
+    .hero-buttons .btn {padding:10px 18px;}
+    .section-title h2 {font-size:2rem;}
+    .section-title p {font-size:1rem;}
+}
+
+/* Laptop / Small Desktop: 901px - 1200px */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .features-grid {grid-template-columns:repeat(3,1fr);}
+    .schemes-container {grid-template-columns:repeat(3,1fr);}
+    .products-grid {grid-template-columns:repeat(3,1fr);}
+}
+
+/* Large Desktop: >1200px */
+@media (min-width: 1201px) {
+    .features-grid {grid-template-columns:repeat(3,1fr);}
+    .schemes-container {grid-template-columns:repeat(3,1fr);}
+    .products-grid {grid-template-columns:repeat(4,1fr);}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <a href="about.html" class="about-btn">About Us</a>
+        <i class="fas fa-leaf" style="font-size:2rem;color:#4CAF50;"></i>
+        <h1>FarmerConnect</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#weather">Weather</a></li>
+        <li><a href="#schemes">Schemes</a></li>
+        <li><a href="#marketplace">Marketplace</a></li>
+        <li><a href="#place-order">Place Order</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+    </nav>
+  </div>
+</header>
+
+<a href="about.html" class="about-btn">About Us</a>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="container">
+      <div class="hero-content">
+          <h2>Connecting Farmers Directly With Buyers</h2>
+          <p>Eliminating intermediaries and ensuring fair prices for produce. Leveraging advanced weather prediction technology to optimize crop selection and planting schedules.</p>
+          <div class="hero-buttons">
+              <a href="sell.html" class="btn">Sell Product</a>
+              <a href="order.html" class="btn btn-secondary">Buy Fresh</a>
+          </div>
+      </div>
+  </div>
+
+  <!-- Chatbot Icon with Label -->
+  <a href="chatbot.html" class="chatbot-icon" title="Chat with us">
+    <span class="chatbot-label">Chatbot</span>
+    <i class="fas fa-robot"></i>
+  </a>
+</section>
+
+
+<!-- Features Section -->
+<section id="features">
+<div class="container">
+    <div class="section-title">
+        <h2>How FarmerConnect Works</h2>
+        <p>Our platform empowers farmers with technology, knowledge, and market access</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-store"></i></div><h3>Market Access</h3><p>Farmers submit their produce to the platform, and the admin handles the sales to buyers, ensuring transparency and fair pricing.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-cloud-sun"></i></div><h3>Weather Prediction</h3><p>Advanced weather forecasting helps farmers plan crop cycles, mitigate risks, and optimize yields.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div><h3>Government Schemes</h3><p>Real-time updates on subsidies, offers, and benefits to help farmers make informed decisions.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- Weather Section -->
+<section class="weather" id="weather">
+<div class="container">
+    <div class="weather-container">
+        <div class="weather-content">
+            <h2>Smart Weather Insights</h2>
+<p>
+Accurate weather to help farmers plan crop cycles and protect their yield. 
+Farmers can check real-time temperature, humidity, and wind conditions. 
+They can know if rain is expected to take necessary precautions. 
+Our platform helps in choosing the best time for sowing and harvesting. 
+Stay informed to maximize productivity and reduce crop losses.
+</p>
+            <div class="weather-input">
+                <input type="text" id="cityInput" placeholder="Enter City Name">
+                <button class="btn btn-secondary" id="getWeatherBtn">Check Weather</button>
+            </div>
+        </div>
+        <div class="weather-widget">
+    <h3>Today's Weather</h3>
+    <div class="weather-info">
+        <div class="weather-temp">--°C</div>
+        <div class="weather-details">
+            <p>Humidity: --%</p>
+            <p>Wind: -- km/h</p>
+            <p>Precipitation: -- mm</p>
+        </div>
+    </div>
+    <p class="weather-condition">Current conditions: --</p>
+    <p class="location-name">Location: Kumbakonam</p>
+    <p class="crop-suggestion" style="font-weight:bold; margin-top:10px;">Suggested Crop: --</p>
+    <p class="error-msg" style="color:red; font-weight:bold; margin-top:10px;"></p> <!-- add this -->
+</div>
+    </div>
+</div>
+</section>
+
+<!-- Schemes Section -->
+<section id="schemes">
+<div class="container">
+    <div class="section-title">
+        <h2>Government Schemes & Subsidies</h2>
+        <p>Stay updated with the latest government programs to support your farming activities</p>
+    </div>
+    <div class="schemes-container">
+        <div class="scheme-card"><div class="scheme-img"><i class="fas fa-seedling"></i></div><div class="scheme-content"><h3>Free Seeds Program</h3><p>Get high-quality seeds for staple crops at no cost. Apply before the planting season to ensure availability.</p><a href="https://agrimachinery.nic.in/" class="btn">Learn More</a></div></div>
+        <div class="scheme-card"><div class="scheme-img"><i class="fas fa-tractor"></i></div><div class="scheme-content"><h3>Equipment Subsidy</h3><p>Up to 40% subsidy on farming equipment and machinery to modernize your agricultural practices.</p><a href="https://services.india.gov.in/" class="btn">Learn More</a></div></div>
+        <div class="scheme-card"><div class="scheme-img"><i class="fas fa-hand-holding-water"></i></div><div class="scheme-content"><h3>Irrigation Support</h3><p>Financial assistance for installing efficient irrigation systems to conserve water and improve yield.</p><a href="https://www.myscheme.gov.in/" class="btn">Learn More</a></div></div>
+    </div>
+</div>
+</section>
+
+<!-- Marketplace Section -->
+<section class="marketplace" id="marketplace">
+<div class="container">
+    <div class="section-title">
+        <h2>Marketplace</h2>
+        <p>Buy fresh produce from farmers or list your own products for sale</p>
+    </div>
+    <div class="products-grid">
+  <div class="product-card">
+    <div class="product-img"><img src="https://www.healthifyme.com/blog/wp-content/uploads/2022/01/Jackfruit-1.jpg" alt="Jackfruit" alt="Jackfruit" /></div>
+    <div class="product-content">
+      <h3>Jackfruit</h3>
+      <p>Fresh Jackfruit – crunchy</p>
+      <h4 class="product-price">₹40/kg</h4>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img"><img src="https://images.pexels.com/photos/533280/pexels-photo-533280.jpeg?cs=srgb&dl=pexels-pixabay-533280.jpg&fm=jpg" alt="Tomato" /></div>
+    <div class="product-content">
+      <h3>Tomato</h3>
+      <p>Fresh Red Tomato – Juicy and ripe</p>
+      <h4 class="product-price">₹35/kg</h4>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img"><img src="https://media.istockphoto.com/id/1317287403/photo/eleusine-coracana-grain-or-finger-millet-also-known-as-ragi-in-india-kodo-in-nepal.jpg?s=612x612&w=0&k=20&c=-uq7ymUgkwTkdMDgpgDTam9yFVA4iQB1RFfLE-K-YTY=" alt="Ragi" /></div>
+    <div class="product-content">
+      <h3>Ragi</h3>
+      <p>Finger Millet – high in calcium</p>
+      <h4 class="product-price">₹80/kg</h4>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img"><img src="https://img.freepik.com/free-photo/soybean-sauce-soybean-wooden-floor-soy-sauce-food-nutrition-concept_1150-26321.jpg" alt="Soybeans" /></div>
+    <div class="product-content">
+      <h3>Soybeans</h3>
+      <p>Protein-rich and versatile</p>
+      <h4 class="product-price">₹70/kg</h4>
+      <a href="order.html" class="btn">Buy Now</a>
+    </div>
+  </div>
+</div>
+
+    <div style="text-align:center;margin-top:40px;">
+        <a href="products.html" class="btn">View All Products</a>
+        <a href="sell.html" class="btn btn-secondary">Sell Product</a>
+    </div>
+</div>
+</section>
+
+<!-- Place Order Section -->
+<section id="place-order">
+  <div class="container">
+    <div class="section-title">
+      <h2>Place Your Order</h2>
+      <p>Order fresh produce from farmers. Click below to get started.</p>
+    </div>
+    <div style="text-align:center;">
+      <a href="order.html" class="btn btn-secondary">Place Order</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer / Contact Section -->
+<footer id="contact">
+<div class="container">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3>FarmerConnect</h3>
+            <p>Transforming the agricultural landscape by empowering farmers with technology, knowledge, and market access.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.twitter.com"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.in"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#weather">Weather</a></li>
+                <li><a href="#schemes">Schemes</a></li>
+                <li><a href="#marketplace">Marketplace</a></li>
+                <li><a href="#place-order">Place Order</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@farmerconnect.com</p>
+            <p>Phone: +91 98765 43210</p>
+            <p>Address: Kumbakonam, Tamil Nadu, India</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2025 FarmerConnect. All rights reserved.</p>
+    </div>
+</div>
+</footer>
+
+<script>
+    const mobileMenu = document.querySelector('.mobile-menu');
+const navLinks = document.querySelector('.nav-links');
+mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+// Weather elements
+const getWeatherBtn = document.getElementById('getWeatherBtn');
+const cityInput = document.getElementById('cityInput');
+const weatherTemp = document.querySelector('.weather-temp');
+const humidity = document.querySelector('.weather-details p:nth-child(1)');
+const wind = document.querySelector('.weather-details p:nth-child(2)');
+const precipitation = document.querySelector('.weather-details p:nth-child(3)');
+const condition = document.querySelector('.weather-condition');
+const locationName = document.querySelector('.location-name');
+const errorMsg = document.querySelector('.error-msg'); // inline error message
+
+let currentCity = 'Kumbakonam';
+
+const weatherCodes = {
+    0: 'Clear sky',
+    1: 'Mainly clear',
+    2: 'Partly cloudy',
+    3: 'Overcast',
+    45: 'Fog',
+    48: 'Depositing rime fog',
+    51: 'Light drizzle',
+    53: 'Moderate drizzle',
+    55: 'Dense drizzle',
+    61: 'Slight rain',
+    63: 'Moderate rain',
+    65: 'Heavy rain',
+    71: 'Slight snow',
+    73: 'Moderate snow',
+    75: 'Heavy snow',
+    80: 'Rain showers',
+    81: 'Moderate rain showers',
+    82: 'Violent rain showers',
+    95: 'Thunderstorm'
+};
+
+// Crop suggestion purely based on weather condition
+function suggestCropByCondition(weatherCode) {
+    const conditionText = weatherCodes[weatherCode] || 'Unknown';
+    let crop = '';
+
+    if(conditionText.toLowerCase().includes('rain') || conditionText.toLowerCase().includes('showers') || conditionText.toLowerCase().includes('thunderstorm')) {
+        crop = 'Rice, Sugarcane, Ragi';
+    } 
+    else if(conditionText.toLowerCase().includes('cloud') || conditionText.toLowerCase().includes('overcast')) {
+        crop = 'Soybeans, Millets, Wheat';
+    } 
+    else if(conditionText.toLowerCase().includes('clear')) {
+        crop = 'Tomato, Maize, Okra';
+    } 
+    else if(conditionText.toLowerCase().includes('fog')) {
+        crop = 'Barley, Pulses, Millets';
+    } 
+    else {
+        crop = 'Millets, Pulses, Ragi'; // fallback
+    }
+
+    return crop;
+}
+
+// Get latitude and longitude for a city
+async function getLatLon(city) {
+    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${city}`;
+    try {
+        const geoResp = await fetch(geoUrl);
+        const geoData = await geoResp.json();
+
+        if (geoData.results && geoData.results.length > 0) {
+            const exactMatch = geoData.results.find(c => c.name.toLowerCase() === city.toLowerCase()) || geoData.results[0];
+            errorMsg.textContent = '';
+            return { 
+                lat: exactMatch.latitude, 
+                lon: exactMatch.longitude, 
+                name: exactMatch.name 
+            };
+        }
+
+        errorMsg.textContent = `${city}" is not a valid place name. Please enter a city.`;
+        return null;
+
+    } catch (err) {
+        errorMsg.textContent = 'Error fetching location data.';
+        return null;
+    }
+}
+
+// Find nearest hour index
+function findNearestHour(timeArray, targetTime) {
+    let nearestIndex = 0;
+    let minDiff = Infinity;
+    const target = new Date(targetTime).getTime();
+
+    timeArray.forEach((t, i) => {
+        const diff = Math.abs(new Date(t).getTime() - target);
+        if(diff < minDiff){
+            minDiff = diff;
+            nearestIndex = i;
+        }
+    });
+
+    return nearestIndex;
+}
+
+// Fetch weather for a city
+async function fetchWeather(city) {
+    // Reset display
+    weatherTemp.textContent = '--°C';
+    humidity.textContent = 'Humidity: --%';
+    wind.textContent = 'Wind: -- km/h';
+    precipitation.textContent = 'Precipitation: -- mm';
+    condition.textContent = 'Current conditions: --';
+    locationName.textContent = "Location: --";    
+    const loc = await getLatLon(city);
+    if(!loc) return;
+
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current_weather=true&hourly=relativehumidity_2m,precipitation`;
+    
+    try {
+        const resp = await fetch(url);
+        const data = await resp.json();
+
+        const temp = data.current_weather.temperature;
+        const windSpeed = data.current_weather.windspeed;
+        const weatherCode = data.current_weather.weathercode;
+
+        // Find nearest hour
+        const hourIndex = findNearestHour(data.hourly.time, data.current_weather.time);
+
+        // Fetch humidity and precipitation for nearest hour
+        const currentHumidity = data.hourly.relativehumidity_2m[hourIndex];
+        const currentPrecip = data.hourly.precipitation[hourIndex];
+
+        // Update UI
+        weatherTemp.textContent = `${temp}°C`;
+wind.textContent = `Wind: ${windSpeed} km/h`;
+humidity.textContent = `Humidity: ${currentHumidity}%`;
+precipitation.textContent = `Precipitation: ${currentPrecip} mm`;
+condition.textContent = `Current conditions: ${weatherCodes[weatherCode] || 'Unknown'}`;
+locationName.textContent = `Location: ${loc.name}`;
+        // Crop suggestion
+        const suggestedCrop = suggestCropByCondition(weatherCode);
+        const cropPara = document.querySelector('.weather-widget .crop-suggestion');
+        if(cropPara){
+        cropPara.textContent = `Suggested Crop: ${suggestedCrop}`;
+        } else {
+            const p = document.createElement('p');
+            p.classList.add('crop-suggestion');
+            p.style.fontWeight = 'bold';
+            p.style.marginTop = '10px';
+            p.textContent = `Suggested Crop: ${suggestedCrop}`;
+            document.querySelector('.weather-widget').appendChild(p);
+        }
+    } catch (err) {
+        errorMsg.textContent = 'Error fetching weather data.';
+        console.error(err);
+    }
+}
+
+// Button click event
+getWeatherBtn.addEventListener('click', () => {
+    const city = cityInput.value.trim();
+    if(city){
+        currentCity = city;
+        fetchWeather(city);
+    } else {
+        errorMsg.textContent = "Please enter a city name.";
+    }
+});
+
+// Auto update every 10 minutes
+setInterval(() => fetchWeather(currentCity), 600000);
+
+// Fetch weather on page load
+window.addEventListener('load', () => fetchWeather(currentCity));
+
+
+</script>
+<!-- Firebase App (required) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<!-- Firebase Realtime Database -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+  // Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyDChK1acOfOTvjfo2gIPFXaJ6K9Y1JQTqc",
+    authDomain: "agriculture-db085.firebaseapp.com",
+    databaseURL: "https://agriculture-db085-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "agriculture-db085",
+    storageBucket: "agriculture-db085.appspot.com",
+    messagingSenderId: "29009904309",
+    appId: "1:29009904309:web:a2839294a1dd1834d3b4fc"
+  };
+
+  // Initialize Firebase
+  const app = firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
+</script>
+
+</body>
+</html>
